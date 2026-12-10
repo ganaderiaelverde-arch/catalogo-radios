@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Radios</title>
+  <style>
+    :root {
+      --bg-blanco: #ffffff;
+      --azul-mar: #0a2540;
+      --azul-secundario: #1e3a5f;
+      --acento-naranja: #ea580c;
+      --acento-rojo: #dc2626;
+      --gris-suave: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg-blanco); color: var(--azul-mar); line-height: 1.5; }
+
+    header {
+      border-bottom: 2px solid var(--azul-mar);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      background: var(--bg-blanco);
+      z-index: 10;
+    }
+
+    header h1 { font-size: 1.8rem; letter-spacing: -0.5px; text-transform: uppercase; }
+    
+    .buscador-box { max-width: 500px; margin: 1rem auto 0; }
+    .buscador-box input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border: 1.5px solid var(--azul-mar);
+      border-radius: 6px;
+      color: var(--azul-mar);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .buscador-box input:focus { border-color: var(--acento-naranja); }
+
+    .contenedor {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tarjeta {
+      border: 1.5px solid var(--azul-mar);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-blanco);
+      transition: transform 0.15s ease;
+    }
+    .tarjeta:hover { transform: translateY(-3px); }
+
+    .tarjeta img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-bottom: 1.5px solid var(--azul-mar);
+      cursor: pointer;
+    }
+
+    .tarjeta-cuerpo { padding: 1.2rem; display: flex; flex-direction: column; flex-grow: 1; }
+    .tarjeta h2 { font-size: 1.15rem; margin-bottom: 0.4rem; color: var(--azul-mar); }
+    
+    .precio {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--acento-naranja);
+      margin-bottom: 0.75rem;
+    }
+
+    .descripcion-corta {
+      font-size: 0.9rem;
+      color: var(--azul-secundario);
+      margin-bottom: 1.2rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex-grow: 1;
+    }
+
+    .acciones { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 0.65rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1.5px solid var(--azul-mar);
+    }
+
+    .btn-detalles { background: var(--bg-blanco); color: var(--azul-mar); }
+    .btn-detalles:hover { background: var(--gris-suave); }
+
+    .btn-whatsapp {
+      background: var(--azul-mar);
+      color: var(--bg-blanco);
+      border-color: var(--azul-mar);
+    }
+    .btn-whatsapp:hover { background: var(--acento-naranja); border-color: var(--acento-naranja); }
+
+    /* Modal de detalle para descripciones únicas y múltiples fotos */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 37, 64, 0.75);
+      z-index: 50;
+      padding: 1rem;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal.activo { display: flex; }
+
+    .modal-contenido {
+      background: var(--bg-blanco);
+      border: 2px solid var(--azul-mar);
+      border-radius: 8px;
+      max-width: 700px;
+      width: 100%;
+      padding: 1.5rem;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .cerrar-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--acento-rojo);
+      color: white;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .galeria-modal { display: flex; gap: 0.5rem; overflow-x: auto; margin-bottom: 1rem; }
+    .galeria-modal img { max-height: 280px; border: 1px solid var(--azul-mar); border-radius: 4px; }
+
+    .link-ref {
+      display: inline-block;
+      margin: 1rem 0;
+      color: var(--acento-naranja);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="titulo-web">Catálogo de Radios</h1>
+    <div class="buscador-box">
+      <input type="text" id="buscador" placeholder="Buscar modelo o característica...">
+    </div>
+  </header>
+
+  <main class="contenedor" id="grid-productos"></main>
+
+  <!-- Ventana emergente para ver la descripción completa y más fotos -->
+  <div class="modal" id="modal-detalle">
+    <div class="modal-contenido">
+      <button class="cerrar-modal" onclick="cerrarModal()">X</button>
+      <div class="galeria-modal" id="modal-fotos"></div>
+      <h2 id="modal-titulo" style="margin-bottom: 0.3rem;"></h2>
+      <div class="precio" id="modal-precio"></div>
+      <p id="modal-desc" style="white-space: pre-line; color: var(--azul-secundario);"></p>
+      <a id="modal-link" href="#" target="_blank" class="link-ref">Ver referencia en eBay / Fabricante ↗</a>
+      <a id="modal-wa" href="#" target="_blank" class="btn btn-whatsapp">Consultar / Pedir por WhatsApp</a>
+    </div>
+  </div>
+
+  <script src="productos.js"></script>
+  <script>
+    document.getElementById('titulo-web').textContent = CONFIG.nombreCatalogo;
+    const grid = document.getElementById('grid-productos');
+    const buscador = document.getElementById('buscador');
+
+    function crearLinkWhatsApp(producto) {
+      const texto = `Hola, me interesa el radio: *${producto.nombre}* (${producto.precio}). ¿Está disponible?`;
+      return `https://wa.me/${CONFIG.telefonoWhatsApp}?text=${encodeURIComponent(texto)}`;
+    }
+
+    function renderizar(lista) {
+      grid.innerHTML = '';
+      lista.forEach(prod => {
+        const card = document.createElement('article');
+        card.className = 'tarjeta';
+        card.innerHTML = `
+          <img src="${prod.imagenes[0]}" alt="${prod.nombre}" onclick="abrirModal(${prod.id})">
+          <div class="tarjeta-cuerpo">
+            <h2>${prod.nombre}</h2>
+            <div class="precio">${prod.precio}</div>
+            <p class="descripcion-corta">${prod.descripcion}</p>
+            <div class="acciones">
+              <button class="btn btn-detalles" onclick="abrirModal(${prod.id})">Ver descripción y fotos</button>
+              <a href="${crearLinkWhatsApp(prod)}" target="_blank" class="btn btn-whatsapp">Pedir por WhatsApp</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function abrirModal(id) {
+      const prod = PRODUCTOS.find(p => p.id === id);
+      if (!prod) return;
+
+      document.getElementById('modal-titulo').textContent = prod.nombre;
+      document.getElementById('modal-precio').textContent = prod.precio;
+      document.getElementById('modal-desc').textContent = prod.descripcion;
+      
+      const linkEl = document.getElementById('modal-link');
+      if (prod.linkReferencia) {
+        linkEl.href = prod.linkReferencia;
+        linkEl.style.display = 'inline-block';
+      } else {
+        linkEl.style.display = 'none';
+      }
+
+      document.getElementById('modal-wa').href = crearLinkWhatsApp(prod);
+
+      const galeria = document.getElementById('modal-fotos');
+      galeria.innerHTML = prod.imagenes.map(img => `<img src="${img}" alt="${prod.nombre}">`).join('');
+
+      document.getElementById('modal-detalle').classList.add('activo');
+    }
+
+    function cerrarModal() {
+      document.getElementById('modal-detalle').classList.remove('activo');
+    }
+
+    buscador.addEventListener('input', (e) => {
+      const termino = e.target.value.toLowerCase();
+      const filtrados = PRODUCTOS.filter(p => 
+        p.nombre.toLowerCase().includes(termino) || 
+        p.descripcion.toLowerCase().includes(termino)
+      );
+      renderizar(filtrados);
+    });
+
+    renderizar(PRODUCTOS);
+  </script>
+</body>
+</html>
