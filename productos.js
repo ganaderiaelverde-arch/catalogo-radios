@@ -49,5 +49,20 @@ const PRODUCTOS = [
       "fotos/04-xiegu-xpa125b/02-trasera.jpg",
       "fotos/04-xiegu-xpa125b/03-etiqueta.jpg"
     ]
+  },
+  {
+    id: 5,
+    nombre: "Transceptor SDR Portátil Xiegu X6100 (HF / 50 MHz) — Nuevo en Caja",
+    precio: "$2.750.000",
+    descripcion: "Transceptor QRP portátil SDR todo modo marca Xiegu, modelo X6100. Equipo NUEVO en su caja original con lámina protectora de fábrica en la pantalla, micrófono de mano sellado, cables y tarjeta de garantía. Disponible para entrega inmediata en Colombia (sin esperas ni sobrecostos de importación). Además hace pareja directa con el amplificador Xiegu XPA125B.\n\n• Cobertura de recepción: 0.5 MHz a 30 MHz y 50 MHz a 54 MHz (cobertura general + 6 metros).\n• Transmisión en todas las bandas de radioafición HF (160m a 10m) y 6 metros (50–54 MHz).\n• Modos de operación: SSB, CW, AM, FM y modos digitales (FT8, JS8Call, etc.) mediante tarjeta de sonido USB integrada.\n• Potencia de salida: hasta 10 W PEP con fuente externa (9–15V DC) y 5 W con su batería interna recargable de litio (3000 mAh).\n• Pantalla LCD a color de 4 pulgadas (800×480) con espectro y cascada (waterfall) en tiempo real.\n• Acoplador automático de antenas (ATU) integrado, escáner de ROE (SWR), micrófono/parlante integrados y conectividad Bluetooth/Wi-Fi.\n• Conectividad completa: BNC para antena, salida I/Q, 2 puertos USB-C (DEV y HOST), ranura microSD, RJ45 para micrófono, ACC, KEY y S/P.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Xiegu+X6100+Transceiver",
+    imagenes: [
+      "fotos/05-xiegu-x6100/01-frente.jpg",
+      "fotos/05-xiegu-x6100/02-caja-abierta.jpg",
+      "fotos/05-xiegu-x6100/03-lateral-izq.jpg",
+      "fotos/05-xiegu-x6100/04-lateral-der.jpg",
+      "fotos/05-xiegu-x6100/05-caja-frente.jpg",
+      "fotos/05-xiegu-x6100/06-caja-tapa.jpg"
+    ]
   }
 ];
