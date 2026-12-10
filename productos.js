@@ -47,7 +47,9 @@ const PRODUCTOS = [
     imagenes: [
       "fotos/04-xiegu-xpa125b/01-frente.jpg",
       "fotos/04-xiegu-xpa125b/02-trasera.jpg",
-      "fotos/04-xiegu-xpa125b/03-etiqueta.jpg"
+      "fotos/04-xiegu-xpa125b/03-etiqueta.jpg",
+      "fotos/04-xiegu-xpa125b/04-lateral.jpg",
+      "fotos/04-xiegu-xpa125b/05-superior.jpg"
     ]
   },
   {
