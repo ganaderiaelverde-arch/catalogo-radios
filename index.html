@@ -7,82 +7,446 @@
   <style>
     :root {
       --bg-blanco: #ffffff;
+      --bg-pagina: #e5ecf4;
       --azul-mar: #0a2540;
       --azul-secundario: #1e3a5f;
+      --azul-suave: #e8f0fa;
       --acento-naranja: #ea580c;
+      --acento-naranja-hover: #c2410c;
       --acento-rojo: #dc2626;
+      --verde-nuevo: #0f766e;
+      --verde-suave: #e6f7f5;
+      --vintage-texto: #92400e;
+      --vintage-suave: #fef3c7;
       --gris-suave: #f8fafc;
+      --gris-borde: #cbd5e1;
+      --texto-muted: #4b6075;
+      --sombra-card: 0 3px 12px rgba(10, 37, 64, 0.09);
+      --sombra-hover: 0 12px 26px rgba(10, 37, 64, 0.16);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background-color: var(--bg-blanco); color: var(--azul-mar); line-height: 1.5; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--bg-pagina); color: var(--azul-mar); line-height: 1.5; }
 
+    /* Encabezado */
     header {
+      background: var(--bg-blanco);
       border-bottom: 2px solid var(--azul-mar);
-      padding: 1.5rem 1rem;
-      text-align: center;
       position: sticky;
       top: 0;
-      background: var(--bg-blanco);
-      z-index: 10;
+      z-index: 30;
+      box-shadow: 0 4px 16px rgba(10, 37, 64, 0.06);
     }
 
-    header h1 { font-size: 1.8rem; letter-spacing: -0.5px; text-transform: uppercase; }
-    
-    .buscador-box { max-width: 500px; margin: 1rem auto 0; }
-    .buscador-box input {
-      width: 100%;
-      padding: 0.65rem 1rem;
-      border: 1.5px solid var(--azul-mar);
-      border-radius: 6px;
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.9rem 1rem 0.85rem;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      letter-spacing: -0.4px;
+      text-transform: uppercase;
       color: var(--azul-mar);
-      font-size: 0.95rem;
-      outline: none;
     }
-    .buscador-box input:focus { border-color: var(--acento-naranja); }
 
+    .badge-beta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: var(--azul-suave);
+      color: var(--azul-mar);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid #bfd3ec;
+    }
+
+    .contador-top {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--texto-muted);
+    }
+
+    /* Buscador y controles */
+    .controles-fila {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(150px, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap .icono-buscar {
+      position: absolute;
+      left: 0.75rem;
+      color: var(--texto-muted);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 0.6rem 2.1rem 0.6rem 2.2rem;
+      border: 1.5px solid var(--azul-mar);
+      border-radius: 8px;
+      color: var(--azul-mar);
+      font-size: 0.92rem;
+      background: var(--bg-blanco);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input-wrap input:focus,
+    .select-filtro:focus {
+      border-color: var(--acento-naranja);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+    }
+
+    .btn-clear-input {
+      position: absolute;
+      right: 0.5rem;
+      background: none;
+      border: none;
+      color: var(--texto-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+    }
+    .btn-clear-input.visible { display: block; }
+    .btn-clear-input:hover { background: var(--gris-suave); color: var(--azul-mar); }
+
+    .select-filtro {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border: 1.5px solid var(--gris-borde);
+      border-radius: 8px;
+      background: var(--bg-blanco);
+      color: var(--azul-mar);
+      font-size: 0.88rem;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Pills de época / estado / combos */
+    .pills-fila {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--gris-borde);
+      background: var(--bg-blanco);
+      color: var(--azul-secundario);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pill:hover {
+      border-color: var(--azul-mar);
+      background: var(--gris-suave);
+    }
+
+    .pill.activo {
+      background: var(--azul-mar);
+      color: var(--bg-blanco);
+      border-color: var(--azul-mar);
+    }
+
+    .pill.pill-combos {
+      border-color: #fdba74;
+      background: #fff7ed;
+      color: #9a3412;
+    }
+    .pill.pill-combos:hover { background: #ffedd5; border-color: var(--acento-naranja); }
+    .pill.pill-combos.activo {
+      background: var(--acento-naranja);
+      color: var(--bg-blanco);
+      border-color: var(--acento-naranja);
+    }
+
+    .btn-limpiar {
+      margin-left: auto;
+      background: none;
+      border: 1px dashed var(--acento-rojo);
+      color: var(--acento-rojo);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+    .btn-limpiar.visible { display: inline-flex; align-items: center; gap: 0.3rem; }
+    .btn-limpiar:hover { background: #fef2f2; }
+
+    /* Sección de Combos Sugeridos */
+    .combos-panel {
+      max-width: 1320px;
+      margin: 1.25rem auto 0;
+      padding: 0 1rem;
+      display: none;
+    }
+    .combos-panel.visible { display: block; }
+
+    .combos-cabecera {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+    .combos-cabecera h2 {
+      font-size: 1.15rem;
+      color: var(--azul-mar);
+    }
+    .combos-cabecera p {
+      font-size: 0.86rem;
+      color: var(--texto-muted);
+    }
+
+    .combos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .combo-card {
+      background: var(--bg-blanco);
+      border: 1.5px solid #fed7aa;
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      box-shadow: var(--sombra-card);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .combo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--sombra-hover);
+      border-color: var(--acento-naranja);
+    }
+    .combo-card.seleccionado {
+      border: 2px solid var(--acento-naranja);
+      background: #fffaf5;
+    }
+
+    .combo-thumbs {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+    }
+    .combo-thumbs img {
+      width: 64px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--gris-borde);
+      flex-shrink: 0;
+      background: #eef2f6;
+    }
+
+    .combo-titulo { font-size: 1rem; font-weight: 700; color: var(--azul-mar); }
+    .combo-desc { font-size: 0.84rem; color: var(--texto-muted); }
+    .combo-total { font-size: 0.92rem; font-weight: 700; color: var(--acento-naranja); }
+
+    .combo-acciones {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+    .combo-acciones .btn { flex: 1; padding: 0.5rem 0.6rem; font-size: 0.82rem; }
+
+    /* Banner de combo activo */
+    .banner-combo-activo {
+      max-width: 1320px;
+      margin: 1rem auto 0;
+      padding: 0 1rem;
+      display: none;
+    }
+    .banner-combo-activo.visible { display: block; }
+    .banner-combo-box {
+      background: #fff7ed;
+      border: 1.5px solid var(--acento-naranja);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .banner-combo-box strong { color: #9a3412; }
+
+    /* Grid de productos */
     .contenedor {
-      max-width: 1200px;
-      margin: 2rem auto;
+      max-width: 1320px;
+      margin: 1.35rem auto 3rem;
       padding: 0 1rem;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 1.35rem;
     }
 
     .tarjeta {
-      border: 1.5px solid var(--azul-mar);
-      border-radius: 8px;
+      border: 1.5px solid var(--gris-borde);
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       background: var(--bg-blanco);
-      transition: transform 0.15s ease;
+      box-shadow: var(--sombra-card);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .tarjeta:hover { transform: translateY(-3px); }
+    .tarjeta:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sombra-hover);
+      border-color: var(--azul-mar);
+    }
 
-    .tarjeta img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-bottom: 1.5px solid var(--azul-mar);
+    /* Marco de imagen grande y sin recortes */
+    .tarjeta-media {
+      position: relative;
+      height: 270px;
+      background: #e2e8f0;
+      border-bottom: 1.5px solid var(--gris-borde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
       cursor: pointer;
     }
 
-    .tarjeta-cuerpo { padding: 1.2rem; display: flex; flex-direction: column; flex-grow: 1; }
-    .tarjeta h2 { font-size: 1.15rem; margin-bottom: 0.4rem; color: var(--azul-mar); }
-    
-    .precio {
-      font-size: 1.25rem;
+    .tarjeta-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      transition: transform 0.25s ease;
+    }
+
+    .tarjeta:hover .tarjeta-media img {
+      transform: scale(1.03);
+    }
+
+    .badge-fotos {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      background: rgba(10, 37, 64, 0.82);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-zoom-rapido {
+      position: absolute;
+      bottom: 0.6rem;
+      right: 0.6rem;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--azul-mar);
+      border: 1px solid var(--gris-borde);
+      font-size: 0.76rem;
       font-weight: 700;
+      padding: 0.28rem 0.6rem;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(10, 37, 64, 0.15);
+      transition: all 0.15s ease;
+    }
+    .btn-zoom-rapido:hover {
+      background: var(--acento-naranja);
+      color: #ffffff;
+      border-color: var(--acento-naranja);
+    }
+
+    .tarjeta-cuerpo {
+      padding: 1.05rem 1.15rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .etiquetas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      letter-spacing: 0.15px;
+    }
+    .tag-moderno { background: var(--azul-suave); color: var(--azul-mar); }
+    .tag-clasico { background: var(--vintage-suave); color: var(--vintage-texto); }
+    .tag-nuevo { background: var(--verde-suave); color: var(--verde-nuevo); }
+    .tag-marca { background: #f1f5f9; color: var(--texto-muted); border: 1px solid #e2e8f0; }
+
+    .tarjeta h2 {
+      font-size: 1.04rem;
+      line-height: 1.35;
+      margin-bottom: 0.45rem;
+      color: var(--azul-mar);
+      cursor: pointer;
+    }
+    .tarjeta h2:hover { color: var(--acento-naranja); }
+
+    .precio {
+      font-size: 1.3rem;
+      font-weight: 800;
       color: var(--acento-naranja);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.3px;
     }
 
     .descripcion-corta {
-      font-size: 0.9rem;
-      color: var(--azul-secundario);
-      margin-bottom: 1.2rem;
+      font-size: 0.88rem;
+      color: var(--texto-muted);
+      margin-bottom: 1.05rem;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -90,36 +454,54 @@
       flex-grow: 1;
     }
 
-    .acciones { display: flex; flex-direction: column; gap: 0.5rem; }
+    .acciones { display: flex; gap: 0.5rem; }
 
     .btn {
-      display: block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
       text-align: center;
-      padding: 0.65rem;
-      border-radius: 5px;
+      padding: 0.62rem 0.8rem;
+      border-radius: 8px;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: 0.86rem;
       cursor: pointer;
       border: 1.5px solid var(--azul-mar);
+      transition: all 0.15s ease;
     }
 
-    .btn-detalles { background: var(--bg-blanco); color: var(--azul-mar); }
-    .btn-detalles:hover { background: var(--gris-suave); }
+    .btn-detalles { background: var(--bg-blanco); color: var(--azul-mar); flex: 1; }
+    .btn-detalles:hover { background: var(--azul-suave); }
 
     .btn-whatsapp {
       background: var(--azul-mar);
       color: var(--bg-blanco);
       border-color: var(--azul-mar);
+      flex: 1;
     }
     .btn-whatsapp:hover { background: var(--acento-naranja); border-color: var(--acento-naranja); }
 
-    /* Modal de detalle para descripciones únicas y múltiples fotos */
+    /* Estado vacío */
+    .estado-vacio {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--bg-blanco);
+      border: 1.5px dashed var(--gris-borde);
+      border-radius: 12px;
+      padding: 3rem 1.5rem;
+      color: var(--texto-muted);
+    }
+    .estado-vacio h3 { color: var(--azul-mar); margin-bottom: 0.4rem; }
+
+    /* Modal de detalle mejorado */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(10, 37, 64, 0.75);
+      background: rgba(10, 37, 64, 0.78);
+      backdrop-filter: blur(4px);
       z-index: 50;
       padding: 1rem;
       overflow-y: auto;
@@ -131,90 +513,810 @@
     .modal-contenido {
       background: var(--bg-blanco);
       border: 2px solid var(--azul-mar);
-      border-radius: 8px;
-      max-width: 700px;
+      border-radius: 14px;
+      max-width: 960px;
       width: 100%;
-      padding: 1.5rem;
+      padding: 1.4rem;
       position: relative;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
 
     .cerrar-modal {
       position: absolute;
-      top: 1rem;
-      right: 1rem;
+      top: 0.9rem;
+      right: 0.9rem;
       background: var(--acento-rojo);
       color: white;
       border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 4px;
-      font-weight: bold;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 1rem;
       cursor: pointer;
+      z-index: 5;
+    }
+    .cerrar-modal:hover { background: #b91c1c; }
+
+    .modal-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 1.15fr) minmax(280px, 1fr);
+      gap: 1.5rem;
+      align-items: start;
     }
 
-    .galeria-modal { display: flex; gap: 0.5rem; overflow-x: auto; margin-bottom: 1rem; }
-    .galeria-modal img { max-height: 280px; border: 1px solid var(--azul-mar); border-radius: 4px; }
+    .visor-principal {
+      position: relative;
+      background: #0f172a;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      border: 1.5px solid var(--gris-borde);
+    }
+
+    .visor-principal img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+
+    .visor-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--azul-mar);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .visor-nav:hover { background: var(--acento-naranja); color: #fff; }
+    .visor-nav.prev { left: 0.65rem; }
+    .visor-nav.next { right: 0.65rem; }
+
+    .visor-barra-inferior {
+      position: absolute;
+      bottom: 0.65rem;
+      left: 0.65rem;
+      right: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .visor-contador {
+      background: rgba(10, 37, 64, 0.8);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .btn-ampliar-modal {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--azul-mar);
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+    .btn-ampliar-modal:hover { background: var(--acento-naranja); color: #fff; }
+
+    .miniaturas {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      margin-top: 0.65rem;
+      padding-bottom: 0.25rem;
+    }
+
+    .miniaturas img {
+      width: 72px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 7px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.15s ease;
+      background: #edf2f7;
+      flex-shrink: 0;
+    }
+    .miniaturas img:hover { opacity: 1; }
+    .miniaturas img.activa {
+      border-color: var(--acento-naranja);
+      opacity: 1;
+      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.2);
+    }
+
+    .modal-info h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      margin-bottom: 0.45rem;
+      padding-right: 2.2rem;
+    }
+
+    .modal-desc {
+      white-space: pre-line;
+      color: var(--azul-secundario);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin: 0.75rem 0 1rem;
+    }
 
     .link-ref {
-      display: inline-block;
-      margin: 1rem 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-bottom: 1rem;
       color: var(--acento-naranja);
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.9rem;
       text-decoration: underline;
+    }
+
+    .modal-info .btn-whatsapp {
+      width: 100%;
+      padding: 0.78rem;
+      font-size: 0.95rem;
+    }
+
+    /* Lightbox Pantalla Completa + Zoom */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 12, 24, 0.95);
+      z-index: 100;
+      flex-direction: column;
+    }
+    .lightbox.activo { display: flex; }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.2rem;
+      color: #ffffff;
+      gap: 1rem;
+      background: rgba(10, 37, 64, 0.65);
+    }
+
+    .lightbox-titulo {
+      font-size: 0.95rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lightbox-controles {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.42rem 0.78rem;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lb-btn:hover { background: var(--acento-naranja); border-color: var(--acento-naranja); }
+    .lb-btn.cerrar { background: var(--acento-rojo); border-color: var(--acento-rojo); }
+
+    .lightbox-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 1rem;
+    }
+
+    .lightbox-stage img {
+      max-width: 92vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 6px;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+      box-shadow: 0 14px 44px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-stage.zoomed {
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .lightbox-stage.zoomed img {
+      max-width: none;
+      max-height: none;
+      width: auto;
+      height: auto;
+      min-width: 140vw;
+      cursor: zoom-out;
+      margin: auto;
+    }
+
+    .lb-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 105;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-arrow:hover { background: var(--acento-naranja); border-color: var(--acento-naranja); }
+    .lb-arrow.prev { left: 1rem; }
+    .lb-arrow.next { right: 1rem; }
+
+    .lightbox-thumbs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1rem;
+      overflow-x: auto;
+      background: rgba(10, 37, 64, 0.55);
+    }
+    .lightbox-thumbs img {
+      width: 62px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      opacity: 0.55;
+      cursor: pointer;
+    }
+    .lightbox-thumbs img.activa { border-color: var(--acento-naranja); opacity: 1; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .controles-fila { grid-template-columns: 1fr 1fr; }
+      .input-wrap { grid-column: 1 / -1; }
+      .modal-layout { grid-template-columns: 1fr; }
+      .visor-principal { height: 320px; }
+    }
+
+    @media (max-width: 560px) {
+      .controles-fila { grid-template-columns: 1fr; }
+      .contenedor { grid-template-columns: 1fr; }
+      .tarjeta-media { height: 245px; }
+      .visor-principal { height: 270px; }
+      .lb-arrow { width: 40px; height: 40px; font-size: 1.15rem; }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1 id="titulo-web">Catálogo de Radios</h1>
-    <div class="buscador-box">
-      <input type="text" id="buscador" placeholder="Buscar modelo o característica...">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-block">
+          <h1 id="titulo-web">Catálogo de Radios</h1>
+        </div>
+        <div class="contador-top" id="contador-resultados">Cargando equipos...</div>
+      </div>
+
+      <div class="controles-fila">
+        <div class="input-wrap">
+          <span class="icono-buscar">🔍</span>
+          <input type="text" id="buscador" placeholder="Buscar marca, modelo o característica (ej: Drake, X6100, tubos, 30A)...">
+          <button class="btn-clear-input" id="btn-clear-search" title="Borrar búsqueda">✕</button>
+        </div>
+
+        <select id="filtro-marca" class="select-filtro" aria-label="Filtrar por marca">
+          <option value="todas">Todas las marcas</option>
+        </select>
+
+        <select id="filtro-categoria" class="select-filtro" aria-label="Filtrar por categoría">
+          <option value="todas">Todas las categorías</option>
+        </select>
+
+        <select id="filtro-orden" class="select-filtro" aria-label="Ordenar productos">
+          <option value="catalogo">Orden del catálogo</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+          <option value="nombre-asc">Nombre: A → Z</option>
+        </select>
+      </div>
+
+      <div class="pills-fila">
+        <button class="pill activo" data-epoca="todos">Todos</button>
+        <button class="pill" data-epoca="moderno">✨ Modernos</button>
+        <button class="pill" data-epoca="clasico">📻 Clásicos / Vintage</button>
+        <button class="pill" data-epoca="nuevo">🆕 Nuevos en caja</button>
+        <button class="pill pill-combos" id="btn-toggle-combos">🎁 Combos sugeridos</button>
+        <button class="btn-limpiar" id="btn-limpiar-filtros">✕ Limpiar filtros</button>
+      </div>
     </div>
   </header>
 
+  <!-- Panel desplegable de Combos Sugeridos -->
+  <section class="combos-panel" id="combos-panel">
+    <div class="combos-cabecera">
+      <div>
+        <h2>🎁 Combos y Estaciones Sugeridas</h2>
+        <p>Equipos del catálogo que hacen pareja perfecta entre sí. Haz clic para ver sus equipos o consultar por el combo completo.</p>
+      </div>
+    </div>
+    <div class="combos-grid" id="combos-grid"></div>
+  </section>
+
+  <!-- Banner cuando hay un combo seleccionado -->
+  <div class="banner-combo-activo" id="banner-combo">
+    <div class="banner-combo-box">
+      <div id="banner-combo-texto"></div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a id="banner-combo-wa" href="#" target="_blank" class="btn btn-whatsapp" style="padding:0.42rem 0.85rem; font-size:0.84rem;">Consultar este combo por WhatsApp</a>
+        <button class="btn btn-detalles" id="btn-salir-combo" style="padding:0.42rem 0.85rem; font-size:0.84rem;">Ver catálogo completo</button>
+      </div>
+    </div>
+  </div>
+
   <main class="contenedor" id="grid-productos"></main>
 
-  <!-- Ventana emergente para ver la descripción completa y más fotos -->
-  <div class="modal" id="modal-detalle">
+  <!-- Modal de detalle -->
+  <div class="modal" id="modal-detalle" role="dialog" aria-modal="true">
     <div class="modal-contenido">
-      <button class="cerrar-modal" onclick="cerrarModal()">X</button>
-      <div class="galeria-modal" id="modal-fotos"></div>
-      <h2 id="modal-titulo" style="margin-bottom: 0.3rem;"></h2>
-      <div class="precio" id="modal-precio"></div>
-      <p id="modal-desc" style="white-space: pre-line; color: var(--azul-secundario);"></p>
-      <a id="modal-link" href="#" target="_blank" class="link-ref">Ver referencia en eBay / Fabricante ↗</a>
-      <a id="modal-wa" href="#" target="_blank" class="btn btn-whatsapp">Consultar / Pedir por WhatsApp</a>
+      <button class="cerrar-modal" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
+      <div class="modal-layout">
+        <div>
+          <div class="visor-principal" id="modal-visor" onclick="abrirLightboxDesdeModal()">
+            <img id="modal-img-principal" src="" alt="">
+            <button class="visor-nav prev" id="modal-prev" onclick="event.stopPropagation(); cambiarFotoModal(-1)" aria-label="Foto anterior">‹</button>
+            <button class="visor-nav next" id="modal-next" onclick="event.stopPropagation(); cambiarFotoModal(1)" aria-label="Foto siguiente">›</button>
+            <div class="visor-barra-inferior">
+              <span class="visor-contador" id="modal-foto-contador">1 / 1</span>
+              <button class="btn-ampliar-modal" onclick="event.stopPropagation(); abrirLightboxDesdeModal()">🔍 Ampliar foto</button>
+            </div>
+          </div>
+          <div class="miniaturas" id="modal-miniaturas"></div>
+        </div>
+
+        <div class="modal-info">
+          <div class="etiquetas" id="modal-etiquetas"></div>
+          <h2 id="modal-titulo"></h2>
+          <div class="precio" id="modal-precio"></div>
+          <p class="modal-desc" id="modal-desc"></p>
+          <a id="modal-link" href="#" target="_blank" class="link-ref">Ver referencia en eBay / Fabricante ↗</a>
+          <a id="modal-wa" href="#" target="_blank" class="btn btn-whatsapp">Consultar / Pedir por WhatsApp</a>
+        </div>
+      </div>
     </div>
+  </div>
+
+  <!-- Visor Lightbox Pantalla Completa + Zoom -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-top">
+      <div class="lightbox-titulo" id="lb-titulo"></div>
+      <div class="lightbox-controles">
+        <span id="lb-contador" style="font-size:0.85rem; opacity:0.85;">1 / 1</span>
+        <button class="lb-btn" id="lb-zoom-btn" onclick="toggleZoomLightbox()">🔍 Zoom +</button>
+        <button class="lb-btn cerrar" onclick="cerrarLightbox()">✕ Cerrar</button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage" id="lb-stage">
+      <button class="lb-arrow prev" id="lb-prev" onclick="cambiarFotoLightbox(-1)" aria-label="Anterior">‹</button>
+      <img id="lb-img" src="" alt="" onclick="toggleZoomLightbox()">
+      <button class="lb-arrow next" id="lb-next" onclick="cambiarFotoLightbox(1)" aria-label="Siguiente">›</button>
+    </div>
+
+    <div class="lightbox-thumbs" id="lb-thumbs"></div>
   </div>
 
   <script src="productos.js"></script>
   <script>
     document.getElementById('titulo-web').textContent = CONFIG.nombreCatalogo;
+
+    // Utilidades de texto y precios
+    function normalizar(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function parsePrecio(precioStr) {
+      const limpio = (precioStr || '').replace(/[^0-9]/g, '');
+      return limpio ? parseInt(limpio, 10) : 0;
+    }
+
+    function formatoCOP(num) {
+      return '$' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    // Clasificación automática inteligente (compatible con productos.js actual y futuros productos)
+    function detectarMarca(prod) {
+      if (prod.marca) return prod.marca;
+      const t = normalizar(prod.nombre + ' ' + prod.descripcion);
+      const reglas = [
+        ['R.L. Drake', /\bdrake\b/],
+        ['Xiegu', /\bxiegu\b/],
+        ['Yaesu', /\byaesu\b/],
+        ['SGC', /\bsgc\b/],
+        ['MFJ', /\bmfj\b/],
+        ['Ameritron', /\bameritron\b/],
+        ['Sony', /\bsony\b/],
+        ['Daiwa', /\bdaiwa\b/],
+        ['Elecraft', /\belecraft\b/],
+        ['Hallicrafters', /\bhallicrafters\b/],
+        ['Samlex', /\bsamlex\b/],
+        ['Pyramid', /\bpyramid\b/],
+        ['West Mountain Radio', /\bwest mountain\b|\bclrspkr\b/],
+        ['RigExpert', /\brigexpert\b/],
+        ['TekPower', /\btekpower\b/],
+        ['Royce', /\broyce\b/],
+        ['Greaval', /\bgreaval\b/],
+        ['Allsun', /\ballsun\b/],
+        ['Kinter', /\bkinter\b/],
+        ['YouKits', /\byoukits\b|\bhb-?1a\b/],
+        ['Swan / Shure', /\bswan\b|\bshure\b/],
+        ['Tarheel', /\btarheel\b/],
+        ['Tram', /\btram\b/],
+        ['Jetstream', /\bjetstream\b/],
+        ['Dow-Key', /\bdow-?key\b|\bdk78\b/],
+        ['Barjan', /\bbarjan\b/],
+        ['HYS', /\bhys\b/],
+        ['mRS', /\bminivna\b|\bmrs\b/],
+        ['Halux', /\bhalux\b/],
+        ['DWC', /\bdwc30win\b/],
+        ['Icom', /\bicom\b/],
+        ['Kenwood', /\bkenwood\b/]
+      ];
+      for (const [marca, regex] of reglas) {
+        if (regex.test(t)) return marca;
+      }
+      return 'Otros / Militar';
+    }
+
+    function detectarCategoria(prod) {
+      if (prod.categoria) return prod.categoria;
+      const n = normalizar(prod.nombre);
+      if (/vfo remoto/.test(n)) return 'Interfaces, VFO y Componentes RF';
+      if (/transceptor|receptor|radio cb|radio portatil|escaner/.test(n)) return 'Transceptores y Receptores';
+      if (/amplificador lineal/.test(n)) return 'Amplificadores Lineales';
+      if (/acoplador|tuner/.test(n)) return 'Acopladores (Tuners)';
+      if (/fuente de poder|regulador electronico/.test(n)) return 'Fuentes y Energía';
+      if (/analizador|medidor|vatimetro|osciloscopio/.test(n)) return 'Analizadores y Medidores';
+      if (/microfono|parlante|amplificador digital de audio/.test(n)) return 'Micrófonos y Audio';
+      if (/antena|balun|soporte|plano de tierra/.test(n)) return 'Antenas, Baluns y Soportes';
+      return 'Interfaces, VFO y Componentes RF';
+    }
+
+    function detectarEpoca(prod, marca) {
+      if (prod.epoca) return prod.epoca; // 'clasico' | 'moderno'
+      const n = normalizar(prod.nombre);
+      const t = normalizar(prod.nombre + ' ' + prod.descripcion);
+      const marcasClasicas = ['R.L. Drake', 'Hallicrafters', 'Royce', 'Swan / Shure', 'Sony', 'Dow-Key'];
+      if (marcasClasicas.includes(marca)) return 'clasico';
+      if (/\b(vintage|clasico|antiguo|baquelita|tubos|ft-101|ft-757|md-1|1920|1954|1977|variometro|capacitor variable)\b/.test(n)) {
+        return 'clasico';
+      }
+      if (/grado militar.*nos|a tubos de vacio/.test(t)) return 'clasico';
+      return 'moderno';
+    }
+
+    function detectarNuevo(prod) {
+      if (typeof prod.nuevo === 'boolean') return prod.nuevo;
+      const n = normalizar(prod.nombre);
+      return /\b(nuevo|nueva|sellado|sellada)\b/.test(n);
+    }
+
+    // Enriquecer productos sin modificar PRODUCTOS original
+    const ITEMS = PRODUCTOS.map((p, idx) => {
+      const marca = detectarMarca(p);
+      const categoria = detectarCategoria(p);
+      const epoca = detectarEpoca(p, marca);
+      const esNuevo = detectarNuevo(p);
+      return {
+        ...p,
+        ordenOriginal: idx,
+        precioNum: parsePrecio(p.precio),
+        marca,
+        categoria,
+        epoca,
+        esNuevo,
+        textoBusqueda: normalizar([p.nombre, p.descripcion, marca, categoria, epoca, esNuevo ? 'nuevo' : 'usado'].join(' '))
+      };
+    });
+
+    // Combos sugeridos (usando IDs reales presentes en productos.js)
+    const COMBOS_DEFINICION = [
+      {
+        id: 'drake-completo',
+        titulo: '🏆 Estación Completa R.L. Drake de Colección',
+        descripcion: 'Estación clásica americana lista para colección o aire: transceptor TR-4Cw/RIT + VFO RV-4 con fuente AC-4 + parlante MS-4 + vatímetro W-4 + micrófono Swan 444.',
+        ids: [21, 27, 26, 36, 41]
+      },
+      {
+        id: 'xiegu-100w',
+        titulo: '⚡ Estación Moderna Xiegu 100W HF + 6m',
+        descripcion: 'Pareja directa nueva en caja: transceptor SDR X6100 + amplificador 100W con ATU XPA125B + fuente digital de 30A DWC30WIN.',
+        ids: [5, 4, 18]
+      },
+      {
+        id: 'yaesu-base',
+        titulo: '🔥 Estación HF Yaesu + Audio + Medición',
+        descripcion: 'Transceptor Yaesu FT-757GX II con micrófono de escritorio Yaesu MD-1, fuente silenciosa Samlex SEC-1223 y vatímetro Daiwa CN-901 HP.',
+        ids: [32, 40, 37, 13]
+      },
+      {
+        id: 'qrp-campo',
+        titulo: '🎒 Kit Portátil QRP / POTA / SOTA',
+        descripcion: 'Estación portátil de campo: SGC SG-2020 (20W) + acoplador ultracompacto Elecraft T1 + loop tuner MFJ-9232 + analizador RigExpert AA-35 ZOOM.',
+        ids: [31, 15, 7, 2]
+      },
+      {
+        id: 'constructor-rf',
+        titulo: '🛠️ Taller Constructor RF / Antena Loop',
+        descripcion: 'Componentes de precisión militar y alta tensión: variómetro cerámico + capacitor 310 pF + capacitor triple con dial Vernier + conmutador Dow-Key 1 kW.',
+        ids: [42, 44, 45, 43]
+      }
+    ].map(c => {
+      const items = c.ids.map(id => ITEMS.find(i => i.id === id)).filter(Boolean);
+      const suma = items.reduce((acc, it) => acc + it.precioNum, 0);
+      return { ...c, items, suma };
+    }).filter(c => c.items.length >= 2);
+
+    // Estado de filtros
+    const estado = {
+      texto: '',
+      marca: 'todas',
+      categoria: 'todas',
+      epoca: 'todos', // todos | moderno | clasico | nuevo
+      orden: 'catalogo',
+      comboActivo: null,
+      combosAbiertos: false
+    };
+
+    // Referencias DOM
     const grid = document.getElementById('grid-productos');
     const buscador = document.getElementById('buscador');
+    const btnClearSearch = document.getElementById('btn-clear-search');
+    const selMarca = document.getElementById('filtro-marca');
+    const selCategoria = document.getElementById('filtro-categoria');
+    const selOrden = document.getElementById('filtro-orden');
+    const contadorEl = document.getElementById('contador-resultados');
+    const btnLimpiar = document.getElementById('btn-limpiar-filtros');
+    const btnToggleCombos = document.getElementById('btn-toggle-combos');
+    const combosPanel = document.getElementById('combos-panel');
+    const combosGrid = document.getElementById('combos-grid');
+    const bannerCombo = document.getElementById('banner-combo');
+
+    // Poblar selects dinámicamente con conteos
+    function poblarSelects() {
+      const marcasMap = new Map();
+      const catMap = new Map();
+      ITEMS.forEach(it => {
+        marcasMap.set(it.marca, (marcasMap.get(it.marca) || 0) + 1);
+        catMap.set(it.categoria, (catMap.get(it.categoria) || 0) + 1);
+      });
+
+      [...marcasMap.entries()]
+        .sort((a, b) => a[0].localeCompare(b[0], 'es'))
+        .forEach(([marca, count]) => {
+          const opt = document.createElement('option');
+          opt.value = marca;
+          opt.textContent = `${marca} (${count})`;
+          selMarca.appendChild(opt);
+        });
+
+      [...catMap.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([cat, count]) => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = `${cat} (${count})`;
+          selCategoria.appendChild(opt);
+        });
+
+      btnToggleCombos.textContent = `🎁 Combos sugeridos (${COMBOS_DEFINICION.length})`;
+    }
 
     function crearLinkWhatsApp(producto) {
-      const texto = `Hola, me interesa el radio: *${producto.nombre}* (${producto.precio}). ¿Está disponible?`;
+      const texto = `Hola, me interesa el equipo: *${producto.nombre}* (${producto.precio}). ¿Está disponible?`;
       return `https://wa.me/${CONFIG.telefonoWhatsApp}?text=${encodeURIComponent(texto)}`;
     }
 
-    function renderizar(lista) {
+    function crearLinkWhatsAppCombo(combo) {
+      const lista = combo.items.map(i => `• ${i.nombre} (${i.precio})`).join('\n');
+      const texto = `Hola, me interesa consultar por el combo *${combo.titulo}*:\n${lista}\n\nSuma individual: ${formatoCOP(combo.suma)}. ¿Qué precio especial manejan por el combo?`;
+      return `https://wa.me/${CONFIG.telefonoWhatsApp}?text=${encodeURIComponent(texto)}`;
+    }
+
+    function renderizarCombos() {
+      combosGrid.innerHTML = '';
+      COMBOS_DEFINICION.forEach(combo => {
+        const card = document.createElement('div');
+        card.className = 'combo-card' + (estado.comboActivo === combo.id ? ' seleccionado' : '');
+        const thumbsHtml = combo.items
+          .map(it => `<img src="${it.imagenes[0]}" alt="${it.nombre}" title="${it.nombre}">`)
+          .join('');
+        card.innerHTML = `
+          <div class="combo-thumbs">${thumbsHtml}</div>
+          <div class="combo-titulo">${combo.titulo}</div>
+          <div class="combo-desc">${combo.descripcion}</div>
+          <div class="combo-total">${combo.items.length} equipos · Suma ref: ${formatoCOP(combo.suma)}</div>
+          <div class="combo-acciones">
+            <button class="btn btn-detalles" onclick="activarCombo('${combo.id}')">Ver equipos</button>
+            <a href="${crearLinkWhatsAppCombo(combo)}" target="_blank" class="btn btn-whatsapp">Cotizar combo</a>
+          </div>
+        `;
+        combosGrid.appendChild(card);
+      });
+    }
+
+    function activarCombo(comboId) {
+      estado.comboActivo = comboId;
+      estado.texto = '';
+      estado.marca = 'todas';
+      estado.categoria = 'todas';
+      estado.epoca = 'todos';
+      buscador.value = '';
+      selMarca.value = 'todas';
+      selCategoria.value = 'todas';
+      actualizarPills();
+      renderizarCombos();
+      aplicarFiltros();
+      bannerCombo.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function salirCombo() {
+      estado.comboActivo = null;
+      renderizarCombos();
+      aplicarFiltros();
+    }
+
+    function renderizarEtiquetasHtml(prod) {
+      const epocaTag = prod.epoca === 'clasico'
+        ? '<span class="tag tag-clasico">📻 Clásico</span>'
+        : '<span class="tag tag-moderno">✨ Moderno</span>';
+      const nuevoTag = prod.esNuevo
+        ? '<span class="tag tag-nuevo">🆕 Nuevo</span>'
+        : '';
+      const marcaTag = `<span class="tag tag-marca">${prod.marca}</span>`;
+      return `${epocaTag}${nuevoTag}${marcaTag}`;
+    }
+
+    function aplicarFiltros() {
+      let lista = [...ITEMS];
+
+      // Si hay un combo activo, filtramos a esos IDs
+      const comboObj = estado.comboActivo
+        ? COMBOS_DEFINICION.find(c => c.id === estado.comboActivo)
+        : null;
+
+      if (comboObj) {
+        lista = comboObj.items;
+        bannerCombo.classList.add('visible');
+        document.getElementById('banner-combo-texto').innerHTML =
+          `<strong>${comboObj.titulo}</strong> — Mostrando los ${comboObj.items.length} equipos incluidos (suma de referencia: ${formatoCOP(comboObj.suma)})`;
+        document.getElementById('banner-combo-wa').href = crearLinkWhatsAppCombo(comboObj);
+      } else {
+        bannerCombo.classList.remove('visible');
+
+        if (estado.texto.trim()) {
+          const palabras = normalizar(estado.texto).split(/\s+/).filter(Boolean);
+          lista = lista.filter(p => palabras.every(pal => p.textoBusqueda.includes(pal)));
+        }
+
+        if (estado.marca !== 'todas') {
+          lista = lista.filter(p => p.marca === estado.marca);
+        }
+
+        if (estado.categoria !== 'todas') {
+          lista = lista.filter(p => p.categoria === estado.categoria);
+        }
+
+        if (estado.epoca === 'moderno') {
+          lista = lista.filter(p => p.epoca === 'moderno');
+        } else if (estado.epoca === 'clasico') {
+          lista = lista.filter(p => p.epoca === 'clasico');
+        } else if (estado.epoca === 'nuevo') {
+          lista = lista.filter(p => p.esNuevo);
+        }
+      }
+
+      // Ordenamiento
+      if (estado.orden === 'precio-asc') {
+        lista.sort((a, b) => a.precioNum - b.precioNum);
+      } else if (estado.orden === 'precio-desc') {
+        lista.sort((a, b) => b.precioNum - a.precioNum);
+      } else if (estado.orden === 'nombre-asc') {
+        lista.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+      } else if (!comboObj) {
+        lista.sort((a, b) => a.ordenOriginal - b.ordenOriginal);
+      }
+
+      // Actualizar contador y botón limpiar
+      contadorEl.textContent = `Mostrando ${lista.length} de ${ITEMS.length} equipos`;
+      const hayFiltros = Boolean(
+        estado.texto.trim() ||
+        estado.marca !== 'todas' ||
+        estado.categoria !== 'todas' ||
+        estado.epoca !== 'todos' ||
+        estado.orden !== 'catalogo' ||
+        estado.comboActivo
+      );
+      btnLimpiar.classList.toggle('visible', hayFiltros);
+      btnClearSearch.classList.toggle('visible', Boolean(estado.texto.length));
+
+      renderizarGrid(lista);
+    }
+
+    function renderizarGrid(lista) {
       grid.innerHTML = '';
+      if (!lista.length) {
+        grid.innerHTML = `
+          <div class="estado-vacio">
+            <h3>No encontramos equipos con esos filtros</h3>
+            <p style="margin-bottom:1rem;">Prueba borrando alguna palabra o limpiando los filtros para ver todo el catálogo.</p>
+            <button class="btn btn-detalles" onclick="limpiarTodo()" style="max-width:220px; margin:0 auto;">Ver los ${ITEMS.length} equipos</button>
+          </div>
+        `;
+        return;
+      }
+
       lista.forEach(prod => {
         const card = document.createElement('article');
         card.className = 'tarjeta';
+        const numFotos = prod.imagenes.length;
+        const badgeFotosHtml = numFotos > 1
+          ? `<span class="badge-fotos">📷 ${numFotos} fotos</span>`
+          : '';
         card.innerHTML = `
-          <img src="${prod.imagenes[0]}" alt="${prod.nombre}" onclick="abrirModal(${prod.id})">
+          <div class="tarjeta-media" onclick="abrirModal(${prod.id})">
+            <img src="${prod.imagenes[0]}" alt="${prod.nombre}" loading="lazy">
+            ${badgeFotosHtml}
+            <button class="btn-zoom-rapido" onclick="event.stopPropagation(); abrirLightboxDirecto(${prod.id}, 0)" title="Ver foto en pantalla completa">🔍 Ampliar</button>
+          </div>
           <div class="tarjeta-cuerpo">
-            <h2>${prod.nombre}</h2>
+            <div class="etiquetas">${renderizarEtiquetasHtml(prod)}</div>
+            <h2 onclick="abrirModal(${prod.id})">${prod.nombre}</h2>
             <div class="precio">${prod.precio}</div>
             <p class="descripcion-corta">${prod.descripcion}</p>
             <div class="acciones">
-              <button class="btn btn-detalles" onclick="abrirModal(${prod.id})">Ver descripción y fotos</button>
-              <a href="${crearLinkWhatsApp(prod)}" target="_blank" class="btn btn-whatsapp">Pedir por WhatsApp</a>
+              <button class="btn btn-detalles" onclick="abrirModal(${prod.id})">Detalles y fotos</button>
+              <a href="${crearLinkWhatsApp(prod)}" target="_blank" class="btn btn-whatsapp">WhatsApp</a>
             </div>
           </div>
         `;
@@ -222,44 +1324,269 @@
       });
     }
 
-    function abrirModal(id) {
-      const prod = PRODUCTOS.find(p => p.id === id);
-      if (!prod) return;
+    function actualizarPills() {
+      document.querySelectorAll('.pill[data-epoca]').forEach(btn => {
+        btn.classList.toggle('activo', btn.dataset.epoca === estado.epoca && !estado.comboActivo);
+      });
+    }
 
+    function limpiarTodo() {
+      estado.texto = '';
+      estado.marca = 'todas';
+      estado.categoria = 'todas';
+      estado.epoca = 'todos';
+      estado.orden = 'catalogo';
+      estado.comboActivo = null;
+      buscador.value = '';
+      selMarca.value = 'todas';
+      selCategoria.value = 'todas';
+      selOrden.value = 'catalogo';
+      actualizarPills();
+      renderizarCombos();
+      aplicarFiltros();
+    }
+
+    // Eventos de filtros
+    buscador.addEventListener('input', (e) => {
+      estado.comboActivo = null;
+      estado.texto = e.target.value;
+      actualizarPills();
+      aplicarFiltros();
+    });
+
+    btnClearSearch.addEventListener('click', () => {
+      buscador.value = '';
+      estado.texto = '';
+      buscador.focus();
+      aplicarFiltros();
+    });
+
+    selMarca.addEventListener('change', (e) => {
+      estado.comboActivo = null;
+      estado.marca = e.target.value;
+      actualizarPills();
+      aplicarFiltros();
+    });
+
+    selCategoria.addEventListener('change', (e) => {
+      estado.comboActivo = null;
+      estado.categoria = e.target.value;
+      actualizarPills();
+      aplicarFiltros();
+    });
+
+    selOrden.addEventListener('change', (e) => {
+      estado.orden = e.target.value;
+      aplicarFiltros();
+    });
+
+    document.querySelectorAll('.pill[data-epoca]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        estado.comboActivo = null;
+        estado.epoca = btn.dataset.epoca;
+        actualizarPills();
+        renderizarCombos();
+        aplicarFiltros();
+      });
+    });
+
+    btnToggleCombos.addEventListener('click', () => {
+      estado.combosAbiertos = !estado.combosAbiertos;
+      combosPanel.classList.toggle('visible', estado.combosAbiertos);
+      btnToggleCombos.classList.toggle('activo', estado.combosAbiertos);
+    });
+
+    btnLimpiar.addEventListener('click', limpiarTodo);
+    document.getElementById('btn-salir-combo').addEventListener('click', salirCombo);
+
+    // ---- Modal de detalle ----
+    let productoActualModal = null;
+    let fotoIdxModal = 0;
+
+    function abrirModal(id) {
+      const prod = ITEMS.find(p => p.id === id);
+      if (!prod) return;
+      productoActualModal = prod;
+      fotoIdxModal = 0;
+
+      document.getElementById('modal-etiquetas').innerHTML = renderizarEtiquetasHtml(prod);
       document.getElementById('modal-titulo').textContent = prod.nombre;
       document.getElementById('modal-precio').textContent = prod.precio;
       document.getElementById('modal-desc').textContent = prod.descripcion;
-      
+
       const linkEl = document.getElementById('modal-link');
       if (prod.linkReferencia) {
         linkEl.href = prod.linkReferencia;
-        linkEl.style.display = 'inline-block';
+        linkEl.style.display = 'inline-flex';
       } else {
         linkEl.style.display = 'none';
       }
 
       document.getElementById('modal-wa').href = crearLinkWhatsApp(prod);
 
-      const galeria = document.getElementById('modal-fotos');
-      galeria.innerHTML = prod.imagenes.map(img => `<img src="${img}" alt="${prod.nombre}">`).join('');
-
+      actualizarVistaModal();
       document.getElementById('modal-detalle').classList.add('activo');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function actualizarVistaModal() {
+      if (!productoActualModal) return;
+      const imgs = productoActualModal.imagenes;
+      document.getElementById('modal-img-principal').src = imgs[fotoIdxModal];
+      document.getElementById('modal-img-principal').alt = productoActualModal.nombre;
+      document.getElementById('modal-foto-contador').textContent = `${fotoIdxModal + 1} / ${imgs.length}`;
+
+      const mostrarFlechas = imgs.length > 1;
+      document.getElementById('modal-prev').style.display = mostrarFlechas ? 'flex' : 'none';
+      document.getElementById('modal-next').style.display = mostrarFlechas ? 'flex' : 'none';
+
+      const miniWrap = document.getElementById('modal-miniaturas');
+      miniWrap.innerHTML = imgs.map((img, i) =>
+        `<img src="${img}" alt="Foto ${i + 1}" class="${i === fotoIdxModal ? 'activa' : ''}" onclick="seleccionarFotoModal(${i})">`
+      ).join('');
+      miniWrap.style.display = imgs.length > 1 ? 'flex' : 'none';
+    }
+
+    function seleccionarFotoModal(idx) {
+      fotoIdxModal = idx;
+      actualizarVistaModal();
+    }
+
+    function cambiarFotoModal(delta) {
+      if (!productoActualModal) return;
+      const n = productoActualModal.imagenes.length;
+      fotoIdxModal = (fotoIdxModal + delta + n) % n;
+      actualizarVistaModal();
     }
 
     function cerrarModal() {
       document.getElementById('modal-detalle').classList.remove('activo');
+      if (!document.getElementById('lightbox').classList.contains('activo')) {
+        document.body.style.overflow = '';
+      }
     }
 
-    buscador.addEventListener('input', (e) => {
-      const termino = e.target.value.toLowerCase();
-      const filtrados = PRODUCTOS.filter(p => 
-        p.nombre.toLowerCase().includes(termino) || 
-        p.descripcion.toLowerCase().includes(termino)
-      );
-      renderizar(filtrados);
+    // Cerrar modal al hacer clic fuera del recuadro
+    document.getElementById('modal-detalle').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-detalle') cerrarModal();
     });
 
-    renderizar(PRODUCTOS);
+    // ---- Lightbox Pantalla Completa + Zoom ----
+    let productoActualLB = null;
+    let fotoIdxLB = 0;
+    let lbZoomed = false;
+
+    function abrirLightboxDesdeModal() {
+      if (!productoActualModal) return;
+      abrirLightbox(productoActualModal, fotoIdxModal);
+    }
+
+    function abrirLightboxDirecto(id, idx) {
+      const prod = ITEMS.find(p => p.id === id);
+      if (!prod) return;
+      abrirLightbox(prod, idx || 0);
+    }
+
+    function abrirLightbox(prod, idx) {
+      productoActualLB = prod;
+      fotoIdxLB = idx;
+      lbZoomed = false;
+      actualizarVistaLightbox();
+      document.getElementById('lightbox').classList.add('activo');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function actualizarVistaLightbox() {
+      if (!productoActualLB) return;
+      const imgs = productoActualLB.imagenes;
+      document.getElementById('lb-titulo').textContent = `${productoActualLB.nombre} (${productoActualLB.precio})`;
+      document.getElementById('lb-contador').textContent = `${fotoIdxLB + 1} / ${imgs.length}`;
+      const lbImg = document.getElementById('lb-img');
+      lbImg.src = imgs[fotoIdxLB];
+      lbImg.alt = productoActualLB.nombre;
+
+      const stage = document.getElementById('lb-stage');
+      stage.classList.toggle('zoomed', lbZoomed);
+      document.getElementById('lb-zoom-btn').textContent = lbZoomed ? '🔍 Zoom −' : '🔍 Zoom +';
+
+      const mostrarFlechas = imgs.length > 1;
+      document.getElementById('lb-prev').style.display = mostrarFlechas ? 'flex' : 'none';
+      document.getElementById('lb-next').style.display = mostrarFlechas ? 'flex' : 'none';
+
+      const thumbs = document.getElementById('lb-thumbs');
+      thumbs.innerHTML = imgs.map((img, i) =>
+        `<img src="${img}" alt="Foto ${i + 1}" class="${i === fotoIdxLB ? 'activa' : ''}" onclick="seleccionarFotoLightbox(${i})">`
+      ).join('');
+      thumbs.style.display = imgs.length > 1 ? 'flex' : 'none';
+    }
+
+    function seleccionarFotoLightbox(idx) {
+      fotoIdxLB = idx;
+      lbZoomed = false;
+      actualizarVistaLightbox();
+    }
+
+    function cambiarFotoLightbox(delta) {
+      if (!productoActualLB) return;
+      const n = productoActualLB.imagenes.length;
+      fotoIdxLB = (fotoIdxLB + delta + n) % n;
+      lbZoomed = false;
+      actualizarVistaLightbox();
+    }
+
+    function toggleZoomLightbox() {
+      lbZoomed = !lbZoomed;
+      const stage = document.getElementById('lb-stage');
+      stage.classList.toggle('zoomed', lbZoomed);
+      document.getElementById('lb-zoom-btn').textContent = lbZoomed ? '🔍 Zoom −' : '🔍 Zoom +';
+    }
+
+    function cerrarLightbox() {
+      document.getElementById('lightbox').classList.remove('activo');
+      lbZoomed = false;
+      if (!document.getElementById('modal-detalle').classList.contains('activo')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Cerrar lightbox al tocar fondo vacío (solo si no está con zoom)
+    document.getElementById('lb-stage').addEventListener('click', (e) => {
+      if (e.target.id === 'lb-stage') cerrarLightbox();
+    });
+
+    // Atajos de teclado (Esc, flechas izquierda/derecha)
+    document.addEventListener('keydown', (e) => {
+      const lbActivo = document.getElementById('lightbox').classList.contains('activo');
+      const modalActivo = document.getElementById('modal-detalle').classList.contains('activo');
+      if (lbActivo) {
+        if (e.key === 'Escape') cerrarLightbox();
+        else if (e.key === 'ArrowLeft') cambiarFotoLightbox(-1);
+        else if (e.key === 'ArrowRight') cambiarFotoLightbox(1);
+      } else if (modalActivo) {
+        if (e.key === 'Escape') cerrarModal();
+        else if (e.key === 'ArrowLeft') cambiarFotoModal(-1);
+        else if (e.key === 'ArrowRight') cambiarFotoModal(1);
+      }
+    });
+
+    // Swipe táctil para celular en el Lightbox
+    let touchStartX = 0;
+    document.getElementById('lb-stage').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.getElementById('lb-stage').addEventListener('touchend', (e) => {
+      if (lbZoomed) return;
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 50) {
+        cambiarFotoLightbox(diff > 0 ? -1 : 1);
+      }
+    }, { passive: true });
+
+    // Inicializar
+    poblarSelects();
+    renderizarCombos();
+    aplicarFiltros();
   </script>
 </body>
 </html>

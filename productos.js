@@ -1,5 +1,5 @@
 const CONFIG = {
-  telefonoWhatsApp: "573000000000", // Cambia esto por tu número con código de país (sin + ni espacios)
+  telefonoWhatsApp: "573124981069", // Número con código de país (sin + ni espacios)
   nombreCatalogo: "Catálogo de Radios"
 };
 
