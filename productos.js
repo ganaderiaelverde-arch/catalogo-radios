@@ -359,5 +359,187 @@ const PRODUCTOS = [
       "fotos/32-yaesu-ft-757gxii/01-frente.jpg",
       "fotos/32-yaesu-ft-757gxii/02-con-microfono.jpg"
     ]
+  },
+  {
+    id: 33,
+    nombre: "Interfaz USB Digital y Amplificador Xiegu DE-19 — Nuevo en Caja",
+    precio: "$340.000",
+    descripcion: "Interfaz todo en uno de datos USB y control de amplificador marca Xiegu, modelo DE-19. Equipo NUEVO en su caja original con cable USB y cables de conexión (incluyendo cable L4001 visible en caja). Disponible para entrega inmediata en Colombia.\n\n• Tarjeta de sonido USB integrada con aislamiento galvánico de audio para operar modos digitales (FT8, FT4, JS8Call, JTDX, RTTY, PSK31, Winlink) con un solo cable USB al PC.\n• Control CAT/CIV y PTT integrados.\n• Compatibilidad directa con transceptores Xiegu G90, G106 y X5105.\n• Puerto PA dedicado para integración directa con el amplificador lineal Xiegu XPA125B (cambio automático de banda, PTT y ALC).\n• Indicadores LED frontales de estado USB, transmisión/recepción de datos, audio y PTT.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Xiegu+DE-19+USB+Interface",
+    imagenes: [
+      "fotos/33-xiegu-de19/01-caja-abierta.jpg"
+    ]
+  },
+  {
+    id: 34,
+    nombre: "Transceptor QRP CW Portátil YouKits HB-1A (3 Bandas) — Nuevo en Caja",
+    precio: "$1.050.000",
+    descripcion: "Ultracompacto y cotizado transceptor portátil QRP de telegrafía (CW) marca YouKits, modelo HB-1A versión 3 bandas (descontinuado y muy buscado para SOTA/POTA). Equipo NUEVO en su caja original de presentación con funda de tela, cables/accesorios sellados y separador original de fábrica.\n\n• Cobertura de transmisión (3 bandas HF): 40 metros, 30 metros y 20 metros (recepción continua 5.0 – 16.0 MHz para onda corta/SWL).\n• Potencia de salida: hasta 4 – 5 W QRP (con alimentación 9–14V DC o batería interna recargable).\n• VFO digital DDS de alta estabilidad con pantalla LCD retroiluminada (frecuencia, medidor S, voltaje, RIT y ROE).\n• Filtro de cristal FI de ancho de banda ajustable (400 Hz a 3 kHz), atenuador (ATT), RIT y memoria de canales.\n• Manipulador automático CW integrado (detección automática de paleta o llave recta) con velocidad ajustable (WPM).\n• Ultraliviano y de bolsillo (~13.2 × 8.5 × 3.5 cm, ~380 g) con consumo mínimo en recepción (~85 mA).",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=YouKits+HB-1A+QRP+Transceiver",
+    imagenes: [
+      "fotos/34-youkits-hb1a/01-caja-completa.jpg"
+    ]
+  },
+  {
+    id: 35,
+    nombre: "Interfaz Protectora de Amplificador Ameritron ARB-704 — Nueva en Caja con Cables",
+    precio: "$340.000",
+    descripcion: "Interfaz electrónica de aislamiento / buffer de conmutación (Amp-to-Transceiver Interface) marca Ameritron (Starkville, MS, EE. UU.), modelo ARB-704. Unidad NUEVA en su caja original completa con su juego de cables RCA y cable de alimentación 12V DC sin usar (amarrados de fábrica). Protege el circuito PTT de transceptores modernos al conectar amplificadores lineales.\n\n• Salida de estado sólido: soporta hasta 200 V y 300 mA sin partes mecánicas, apta para operación rápida QSK en CW.\n• Corriente de disparo ultrabaja (<1 mA), segura para cualquier radio moderno Icom, Yaesu, Kenwood, Elecraft o Xiegu.\n• Indicador LED frontal de transmisión (XMIT).\n• Conexiones traseras: RCA (Amp, ALC, Radio), puerto Multi-Port (DIN para cables plug-and-play) y entrada Power 12V DC (9–18V DC).\n• Incluye caja original, cables de interconexión RCA y cable de alimentación DC nuevos.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Ameritron+ARB-704+Interface",
+    imagenes: [
+      "fotos/35-ameritron-arb-704-caja/01-frente-caja.jpg",
+      "fotos/35-ameritron-arb-704-caja/02-trasera-cables.jpg"
+    ]
+  },
+  {
+    id: 36,
+    nombre: "Vatímetro Direccional RF R.L. Drake Modelo W-4 (1.8 – 54 MHz / 2000W — USA)",
+    precio: "$380.000",
+    descripcion: "Clásico vatímetro direccional RF de precisión marca R.L. Drake Co. (Miamisburg, Ohio, EE. UU.), modelo W-4 (Serial 9886), diseñado estéticamente para completar la legendaria estación Drake 4-Line (TR-4Cw, RV-4, MS-4, disponibles en este catálogo).\n\n• Cobertura de frecuencia: 1.8 MHz a 54 MHz (todas las bandas HF + 6 metros).\n• Escalas de potencia directa (FORWARD) y reflejada (REVERSE): 0–200 W y 0–2.000 W (2 kW), precisión ±5% en sistemas de 50 ohmios.\n• Bloque acoplador direccional RF trasero desmontable (con cable de extensión integrado y conectores SO-239 LOAD / XMTR), permitiendo instalar el sensor directo en el coaxial y dejar el medidor en el escritorio.\n• Conserva su perilla original Drake y gabinete metálico robusto (el acrílico transparente del medidor presenta una fisura cosmética superficial visible en foto, sin afectar la escala ni la aguja).",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Drake+W-4+Wattmeter",
+    imagenes: [
+      "fotos/36-drake-w-4/01-frente.jpg",
+      "fotos/36-drake-w-4/02-trasera-acoplador.jpg"
+    ]
+  },
+  {
+    id: 37,
+    nombre: "Fuente de Poder Profesional Samlex America SEC-1223 (13.8V / 23A)",
+    precio: "$350.000",
+    descripcion: "Fuente de poder conmutada de grado profesional marca Samlex America, modelo SEC-1223. Reconocida mundialmente en radioafición y comunicaciones comerciales por su filtrado RFI avanzado (libre de ruido en bandas HF/VHF/UHF), perfil ultrabajo y gran confiabilidad.\n\n• Voltaje de salida altamente regulado: 13.8V DC (±0.1V).\n• Corriente de salida: 23 Amperios continuos (límite de corriente 25A con recuperación automática), ideal para transceptores HF de 100 W y radios base VHF/UHF.\n• Entrada AC: 120V / 60Hz (conector IEC estándar removible; convertible internamente a 240V).\n• Protecciones integradas contra cortocircuito, sobrecorriente y sobrevoltaje.\n• Panel frontal minimalista con interruptor iluminado, bornes traseros de alta corriente con tornillo/banana (rojo + / negro −), certificación UL y FCC Clase B.\n• Ultracompacta y liviana (~18.5 × 20.8 × 6.1 cm, 1.6 kg).",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Samlex+SEC-1223+Power+Supply",
+    imagenes: [
+      "fotos/37-samlex-sec-1223/01-frente.jpg",
+      "fotos/37-samlex-sec-1223/02-trasera.jpg"
+    ]
+  },
+  {
+    id: 38,
+    nombre: "Fuente de Poder Lineal Regulada Pyramid PS9KX (13.8V / 5A – 7A Pico)",
+    precio: "$170.000",
+    descripcion: "Fuente de alimentación lineal regulada (cero ruido RF de conmutación) marca Pyramid, modelo PS9KX. Ideal para radios CB (11 metros), equipos QRP (como Xiegu X6100, SGC SG-2020, YouKits), acopladores automáticos, escáneres, cargadores de radios portátiles y banco de pruebas.\n\n• Voltaje de salida: 13.8V DC regulado.\n• Capacidad de corriente: 5 Amperios constantes / 7 Amperios pico.\n• Arquitectura lineal confiable con transistor de potencia ST 2N3055 montado sobre disipador trasero de aluminio.\n• Salidas frontales: bornes tipo banana/rosca rojo (+) y negro (−) + toma central tipo encendedor de cigarrillos 12V.\n• Entrada AC: 115V / 60Hz (70W) con fusible trasero externo de 1.5 A, interruptor iluminado ON/OFF y protecciones contra cortocircuito y sobretemperatura.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Pyramid+PS9KX+Power+Supply",
+    imagenes: [
+      "fotos/38-pyramid-ps9kx/01-frente.jpg",
+      "fotos/38-pyramid-ps9kx/02-trasera.jpg"
+    ]
+  },
+  {
+    id: 39,
+    nombre: "Soporte Rápido para Antena CB / HF Barjan 300-307 (Quick Release) — Nuevo Sellado",
+    precio: "$85.000",
+    descripcion: "Soporte de montaje rápido (Slip Seater / Quick Release Mirror Mount) marca Barjan, modelo 300-307, NUEVO sellado en su blíster original. Permite instalar y desmontar antenas móviles CB o HF en segundos sin herramientas.\n\n• Cuerpo en aluminio resistente con doble ranura de sujeción (Double Groove) y perilla grande tipo T para fijar firmemente a brazos de espejo, barras antivuelco, barandas de balcón o tubos.\n• Incluye conector/espárrago de bronce SO-239 (entrada de coaxial PL-259) a rosca estándar 3/8\"×24 para antenas móviles CB y HF (como Hamstick, Hustler, Wilson, etc.).\n• Ideal para operación móvil, camiones, 4×4 o instalaciones portátiles POTA/balcón.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Barjan+300-307+Quick+Release+Mirror+Mount",
+    imagenes: [
+      "fotos/39-barjan-300-307-soporte/01-empaque-sellado.jpg"
+    ]
+  },
+  {
+    id: 40,
+    nombre: "Micrófono de Escritorio Dinámico Yaesu MD-1 (8 Pines — Japón)",
+    precio: "$350.000",
+    descripcion: "Clásico micrófono de escritorio dinámico de alta calidad marca Yaesu (fabricado en Japón), modelo MD-1. Reconocido por su audio nítido con excelente pegada en SSB y compatibilidad con transceptores Yaesu (como FT-757GXII, FT-101ZD, FT-767, FT-980, FT-1000 y similares de 8 pines).\n\n• Cápsula dinámica de comunicaciones (600 ohmios) con interruptor de respuesta de tono integrado en el cuerpo del micrófono.\n• Base pesada de escritorio con barras frontales independientes PTT y LOCK, además de botones de control UP / DOWN / FAST.\n• Incluye cable espiralado original con conector metálico redondo de 8 pines.\n• Nota estética: el soporte superior requiere la pinza/clip estándar de sujeción de micrófono (micrófono y base completos).",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Yaesu+MD-1+Desk+Microphone",
+    imagenes: [
+      "fotos/40-yaesu-md-1/01-frente.jpg"
+    ]
+  },
+  {
+    id: 41,
+    nombre: "Micrófono Clásico de Escritorio Swan 444 (por Shure — Made in USA)",
+    precio: "$340.000",
+    descripcion: "Icónico micrófono vintage de escritorio de alta impedancia marca Swan Electronics (fabricado en EE. UU. por Shure sobre la legendaria plataforma Shure 444). Pareja histórica ideal para transceptores clásicos a tubos como Drake TR-4Cw/RIT, Swan, Heathkit o Collins.\n\n• Cápsula magnética controlada (Controlled Magnetic) de alta impedancia diseñada específicamente para máxima claridad y penetración de voz en SSB y AM.\n• Base clásica de escritorio con doble barra frontal (PTT momentáneo y bloqueo VOX/Lock) y emblema original Swan al frente.\n• Cable original con conector plug de 1/4\" (6.35 mm) listo para radios clásicos a tubos.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Swan+444+Shure+Microphone",
+    imagenes: [
+      "fotos/41-swan-444-shure/01-frente.jpg"
+    ]
+  },
+  {
+    id: 42,
+    nombre: "Variómetro / Inductor Variable Cerámico RF Grado Militar (NOS)",
+    precio: "$240.000",
+    descripcion: "Componente RF de precisión grado militar (excedente soviético / Europa del Este — New Old Stock sin soldar): variómetro / inductor variable compacto construido en cerámica esteatita de bajas pérdidas con bobina espiral de cobre y contactos plateados.\n\n• Ideal para construcción o reparación de acopladores de antena HF (sintonizadores manuales / matchbox), amplificadores lineales, filtros RF y proyectos de radioafición de alto Q.\n• Chasis aislante en cerámica de alta frecuencia, placa de eje en bronce con tornillería sellada con laca roja de fábrica y escuadras metálicas de montaje en chasis.\n• Terminales de conexión plateados limpios (nunca soldados), estado NOS de colección técnica.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Russian+Ceramic+RF+Variometer+Inductor",
+    imagenes: [
+      "fotos/42-variometro-ceramico-rf/01-bobina-lateral.jpg",
+      "fotos/42-variometro-ceramico-rf/02-eje-bronce.jpg",
+      "fotos/42-variometro-ceramico-rf/03-extremo-tapa.jpg"
+    ]
+  },
+  {
+    id: 43,
+    nombre: "Conmutador Coaxial de Transferencia Dow-Key DK78-T (4 Puertos SO-239 / 1 kW — USA)",
+    precio: "$220.000",
+    descripcion: "Conmutador coaxial manual de transferencia (DPDT / 4 puertos) de alta potencia y grado profesional marca Dow-Key Co. (EE. UU.), modelo DK78-T. Ideal para conectar o hacer bypass instantáneo de un amplificador lineal o acoplador, o alternar 2 radios entre 2 antenas / carga fantasma.\n\n• Manejo de potencia: hasta 1.000 W (1 kW) en 50 ohmios, cobertura hasta 500 MHz (HF, 6m, VHF y UHF).\n• Altísimo aislamiento (>80 dB en 30 MHz / >50 dB en 500 MHz) y ROE mínima (<1.05:1 en 150 MHz).\n• Mecanismo mecánico pesado de precisión (pull-to-turn) con 4 conectores coaxiales SO-239 traseros.\n• Montado en panel metálico con escuadras de fijación listas para instalar en escritorio o rack.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Dow-Key+DK78-T+Coaxial+Switch",
+    imagenes: [
+      "fotos/43-dowkey-dk78-t/01-frente.jpg",
+      "fotos/43-dowkey-dk78-t/02-trasera-conectores.jpg"
+    ]
+  },
+  {
+    id: 44,
+    nombre: "Capacitor Variable de Aire de Alta Tensión 310 pF (Loop / Amplificador — NOS)",
+    precio: "$240.000",
+    descripcion: "Capacitor variable de aire de alta tensión y grado transmisión/militar (New Old Stock, conservado en su papel encerado original), capacitancia máxima 310 pF. Componente muy buscado para la construcción de antenas Magnetic Loop de alta potencia, acopladores de antena HF manuales y circuitos tanque de amplificadores lineales a tubos.\n\n• Capacitancia: hasta 310 pF.\n• Construcción tipo mariposa / rotor simétrico con placas gruesas de aluminio de bordes redondeados y separación amplia para soportar altos voltajes RF sin arcos.\n• Chasis metálico rígido con rodamiento central, placas completamente alineadas sin golpes y puntos de fijación roscados en la base.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=High+Voltage+Air+Variable+Capacitor+300pF",
+    imagenes: [
+      "fotos/44-capacitor-variable-310pf/01-placas-frente.jpg",
+      "fotos/44-capacitor-variable-310pf/02-base-310pf.jpg"
+    ]
+  },
+  {
+    id: 45,
+    nombre: "Capacitor Variable Triple Blindado Militar + Dial Vernier de Precisión (0–100)",
+    precio: "$260.000",
+    descripcion: "Conjunto de sintonía fina de altísima precisión grado militar, compuesto por un capacitor variable de aire triple (3 secciones) blindado acoplado directamente a un dial reductor tipo Vernier graduado de 0 a 100.\n\n• Capacitor variable de 3 secciones (3-Gang): alojado en chasis fundido de aluminio con compartimentos blindados independientes, aisladores de cerámica esteatita con sellos de fábrica, placas metálicas plateadas y engranaje de bronce antibacklash (sin holgura).\n• Dial Vernier de reducción: escala nítida 0–100 con cursor de precisión, perilla ergonómica negra y acople directo al eje.\n• Ideal para construcción de VFO estables, preselectores HF, receptores regenerativos/superheterodinos, antenas loop o sintonizadores de precisión.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=3+gang+military+air+variable+capacitor+vernier+dial",
+    imagenes: [
+      "fotos/45-capacitor-triple-dial-vernier/01-dial-vernier.jpg",
+      "fotos/45-capacitor-triple-dial-vernier/02-capacitor-triple.jpg"
+    ]
+  },
+  {
+    id: 46,
+    nombre: "Capacitor Variable Antiguo en Baquelita con Dial Vernier (Años 1920–1930)",
+    precio: "$220.000",
+    descripcion: "Auténtica pieza antigua de los años 1920–1930 (radio a tubos regenerativa / galena / TRF): capacitor variable de aire con chasis aislante en baquelita y sección trasera vernier de placa simple, acoplado a su dial original de baquelita grabada (0–100) con doble perilla concéntrica.\n\n• Dial de baquelita original: escala grabada de 0 a 100 con perilla exterior de sintonía rápida y perilla interior concéntrica marcada VERNIER para ajuste fino.\n• Capacitor mecánico de doble acción: sección principal de múltiples placas metálicas perfectamente alineadas + placa vernier trasera independiente separada por placa aislante de baquelita.\n• Excelente estado de conservación para restauración de radios antiguos de colección, museos o proyectos retro.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=vintage+1920s+bakelite+vernier+variable+capacitor",
+    imagenes: [
+      "fotos/46-capacitor-vintage-baquelita-vernier/01-dial-baquelita.jpg",
+      "fotos/46-capacitor-vintage-baquelita-vernier/02-capacitor-placas.jpg"
+    ]
+  },
+  {
+    id: 47,
+    nombre: "Regulador Electrónico de Voltaje Halux Power 2000 (2000VA / 1200W)",
+    precio: "$180.000",
+    descripcion: "Regulador electrónico de voltaje de trabajo pesado en gabinete metálico marca Halux (fabricado en Colombia por ASC Electrónica S.A. / Magom Electrónica), modelo Power 2000 con certificación CIDET RETIE. Ideal para proteger estaciones de radio, fuentes de poder, equipos a tubos, amplificadores y computadores contra picos y fluctuaciones de red.\n\n• Capacidad de potencia: 2000 VA / 1200 W (monofásico 60Hz).\n• Rango de voltaje de entrada: 90 a 145 VAC → Salida regulada y protegida: 105 a 124 VAC.\n• 4 tomas traseras reguladas con polo a tierra (NEMA 5-15R), fusible externo de sobrecarga de 15 A y supresor de picos.\n• Panel frontal con monitor LED de voltaje (Reduciendo / Normal / Elevando), indicadores Protegido / Red Eléctrica e interruptor iluminado ON/OFF.",
+    linkReferencia: "",
+    imagenes: [
+      "fotos/47-halux-power-2000/01-frente.jpg",
+      "fotos/47-halux-power-2000/02-trasera.jpg"
+    ]
+  },
+  {
+    id: 48,
+    nombre: "Balun 4:1 de Alta Potencia Jetstream JTBAL41B (1500W HF — Made in USA)",
+    precio: "$190.000",
+    descripcion: "Balun transformador 4:1 de alta potencia para antenas de hilo HF marca Jetstream (fabricado en EE. UU.), modelo JTBAL41B. Impecable, ideal para construir o alimentar dipolos fuera de centro (OCF / Windom), dipolos plegados y antenas multibanda.\n\n• Relación de transformación: 4:1 (acopla 200 ohmios a coaxial de 50 ohmios, o 300 a 75 ohmios).\n• Potencia máxima soportada: hasta 1.500 W (1.5 kW).\n• Cobertura de frecuencia: bandas HF de 3.5 a 30 MHz (80m a 10m).\n• Carcasa sellada resistente a la intemperie con orejas de sujeción superior, bornes de bronce con terminales para los brazos de antena y conector coaxial inferior SO-239.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Jetstream+JTBAL41B+4:1+Balun",
+    imagenes: [
+      "fotos/48-jetstream-jtbal41b/01-frente-etiqueta.jpg",
+      "fotos/48-jetstream-jtbal41b/02-trasera-conector.jpg"
+    ]
+  },
+  {
+    id: 49,
+    nombre: "Kit Soporte Metálico de Antena (SO-239) + 2 Latiguillos Coaxiales PL-259 — Nuevo",
+    precio: "$130.000",
+    descripcion: "Combo NUEVO de accesorios esenciales para instalación de antenas y estación de radioafición / CB (uno de los cables sellado en bolsa).\n\n• Soporte robusto en acero inoxidable de 4 tornillos para barra, espejo, baranda o mástil, equipado con conector pasante doble hembra SO-239 (UHF).\n• 1 latiguillo coaxial corto PL-259 a PL-259 nuevo sellado en bolsa (ideal para conectar radio ↔ acoplador / vatímetro / amplificador).\n• 1 cable coaxial PL-259 a PL-259 adicional nuevo.",
+    linkReferencia: "",
+    imagenes: [
+      "fotos/49-kit-soporte-coaxiales-pl259/01-kit-completo.jpg"
+    ]
   }
 ];
