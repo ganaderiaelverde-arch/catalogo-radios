@@ -857,8 +857,105 @@
     }
     .lightbox-thumbs img.activa { border-color: var(--acento-naranja); opacity: 1; }
 
+    /* Aviso informativo de condiciones de venta (no fijo, fluye con la página) */
+    .aviso-venta-wrap {
+      max-width: 1320px;
+      margin: 1rem auto 0;
+      padding: 0 1rem;
+    }
+
+    .aviso-venta {
+      background: var(--bg-blanco);
+      border: 1.5px solid var(--gris-borde);
+      border-left: 4px solid var(--acento-naranja);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      box-shadow: var(--sombra-card);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      gap: 0.75rem 1rem;
+    }
+
+    .aviso-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.83rem;
+      line-height: 1.38;
+      color: var(--azul-secundario);
+    }
+
+    .aviso-item .aviso-icono {
+      font-size: 1.05rem;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    .aviso-item strong {
+      color: var(--azul-mar);
+      display: block;
+      font-size: 0.84rem;
+    }
+
+    .modal-nota-venta {
+      background: #f8fafc;
+      border: 1px solid var(--gris-borde);
+      border-left: 3.5px solid var(--acento-naranja);
+      border-radius: 8px;
+      padding: 0.68rem 0.85rem;
+      margin: 0 0 1rem;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      color: var(--azul-secundario);
+    }
+
+    /* Pie de página */
+    .pie-pagina {
+      background: var(--azul-mar);
+      color: #dbe6f4;
+      margin-top: 2.5rem;
+      border-top: 3px solid var(--acento-naranja);
+    }
+
+    .pie-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .pie-info {
+      max-width: 780px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .pie-info strong { color: #ffffff; }
+
+    .btn-cita-footer {
+      background: var(--acento-naranja);
+      color: #ffffff;
+      border: 1.5px solid var(--acento-naranja);
+      padding: 0.68rem 1.15rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .btn-cita-footer:hover {
+      background: var(--acento-naranja-hover);
+      border-color: var(--acento-naranja-hover);
+    }
+
     /* Responsive */
     @media (max-width: 900px) {
+      .aviso-venta { grid-template-columns: repeat(2, 1fr); }
       .controles-fila { grid-template-columns: 1fr 1fr; }
       .input-wrap { grid-column: 1 / -1; }
       .modal-layout { grid-template-columns: 1fr; }
@@ -913,6 +1010,7 @@
     }
 
     @media (max-width: 560px) {
+      .aviso-venta { grid-template-columns: 1fr; gap: 0.55rem; padding: 0.72rem 0.85rem; }
       .contenedor { grid-template-columns: 1fr; }
       .tarjeta-media { height: 245px; }
       .visor-principal { height: 270px; }
@@ -973,6 +1071,28 @@
     </div>
   </header>
 
+  <!-- Condiciones de venta y ubicación (se desplaza con la página para no estorbar) -->
+  <section class="aviso-venta-wrap" aria-label="Condiciones de venta y ubicación">
+    <div class="aviso-venta">
+      <div class="aviso-item">
+        <span class="aviso-icono">📍</span>
+        <div><strong>Ubicación</strong>Todos los artículos se encuentran en Chía, Cundinamarca.</div>
+      </div>
+      <div class="aviso-item">
+        <span class="aviso-icono">🗓️</span>
+        <div><strong>Ver y probar con cita previa</strong>Puedes revisar y probar los equipos personalmente agendando cita.</div>
+      </div>
+      <div class="aviso-item">
+        <span class="aviso-icono">⚠️</span>
+        <div><strong>Artículos usados sin probar</strong>Se entregan en el estado actual; su precio es acorde a esta condición.</div>
+      </div>
+      <div class="aviso-item">
+        <span class="aviso-icono">📦</span>
+        <div><strong>Envío nacional asegurado</strong>Despacho asegurado a todo el país a cargo del comprador.</div>
+      </div>
+    </div>
+  </section>
+
   <!-- Panel desplegable de Combos Sugeridos -->
   <section class="combos-panel" id="combos-panel">
     <div class="combos-cabecera">
@@ -997,6 +1117,15 @@
 
   <main class="contenedor" id="grid-productos"></main>
 
+  <footer class="pie-pagina">
+    <div class="pie-inner">
+      <div class="pie-info">
+        <strong>Información importante de compra:</strong> Todos los artículos están ubicados en <strong>Chía, Cundinamarca</strong>. Los artículos usados se ofrecen <strong>sin probar</strong> y sus precios están ajustados acorde a esta condición; sin embargo, <strong>se pueden ver y probar personalmente con cita previa</strong>. El <strong>envío nacional asegurado</strong> corre por cuenta del comprador.
+      </div>
+      <a id="footer-wa-cita" href="#" target="_blank" class="btn-cita-footer">🗓️ Agendar cita por WhatsApp</a>
+    </div>
+  </footer>
+
   <!-- Modal de detalle -->
   <div class="modal" id="modal-detalle" role="dialog" aria-modal="true">
     <div class="modal-contenido">
@@ -1020,6 +1149,7 @@
           <h2 id="modal-titulo"></h2>
           <div class="precio" id="modal-precio"></div>
           <p class="modal-desc" id="modal-desc"></p>
+          <div class="modal-nota-venta" id="modal-nota-venta"></div>
           <a id="modal-link" href="#" target="_blank" class="link-ref">Ver referencia en eBay / Fabricante ↗</a>
           <a id="modal-wa" href="#" target="_blank" class="btn btn-whatsapp">Consultar / Pedir por WhatsApp</a>
         </div>
@@ -1586,6 +1716,13 @@
       document.getElementById('modal-precio').textContent = prod.precio;
       document.getElementById('modal-desc').textContent = prod.descripcion;
 
+      const notaEl = document.getElementById('modal-nota-venta');
+      if (prod.esNuevo) {
+        notaEl.textContent = '📍 Ubicado en Chía, Cundinamarca. Artículo nuevo; se puede ver personalmente con cita previa. Envío nacional asegurado a cargo del comprador.';
+      } else {
+        notaEl.textContent = '📍 Ubicado en Chía, Cundinamarca. Artículo usado sin probar (precio acorde a esta condición); se puede ver y probar con cita previa. Envío nacional asegurado a cargo del comprador.';
+      }
+
       const linkEl = document.getElementById('modal-link');
       if (prod.linkReferencia) {
         linkEl.href = prod.linkReferencia;
@@ -1756,6 +1893,8 @@
     }, { passive: true });
 
     // Inicializar
+    document.getElementById('footer-wa-cita').href =
+      `https://wa.me/${CONFIG.telefonoWhatsApp}?text=${encodeURIComponent('Hola, me gustaría agendar una cita en Chía, Cundinamarca para ver y probar algunos equipos del catálogo.')}`;
     poblarSelects();
     renderizarCombos();
     aplicarFiltros();
