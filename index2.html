@@ -36,6 +36,54 @@
       top: 0;
       z-index: 30;
       box-shadow: 0 4px 16px rgba(10, 37, 64, 0.06);
+      transition: transform 0.25s ease;
+    }
+
+    .btn-menu-movil {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--azul-mar);
+      color: var(--bg-blanco);
+      border: 1.5px solid var(--azul-mar);
+      border-radius: 8px;
+      padding: 0.45rem 0.78rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-menu-movil:hover,
+    .btn-menu-movil.abierto {
+      background: var(--acento-naranja);
+      border-color: var(--acento-naranja);
+    }
+    .btn-menu-movil .badge-filtros {
+      background: var(--acento-naranja);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.05rem 0.42rem;
+      border-radius: 999px;
+      display: none;
+    }
+    .btn-menu-movil.abierto .badge-filtros {
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .btn-menu-movil .badge-filtros.visible { display: inline-block; }
+
+    .btn-aplicar-movil {
+      display: none;
+      width: 100%;
+      margin-top: 0.75rem;
+      background: var(--acento-naranja);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.62rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .header-inner {
@@ -56,6 +104,8 @@
     .brand-block {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      flex: 1;
       gap: 0.65rem;
       flex-wrap: wrap;
     }
@@ -815,8 +865,54 @@
       .visor-principal { height: 320px; }
     }
 
+    @media (max-width: 768px) {
+      header.header-oculto {
+        transform: translateY(-105%);
+      }
+      .header-inner {
+        padding: 0.65rem 0.85rem;
+      }
+      .header-top {
+        margin-bottom: 0;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+      }
+      .brand-block {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.05rem;
+        min-width: 0;
+      }
+      header h1 {
+        font-size: 1.08rem;
+        line-height: 1.2;
+      }
+      .contador-top {
+        font-size: 0.75rem;
+      }
+      .btn-menu-movil {
+        display: inline-flex;
+      }
+      .panel-filtros {
+        display: none;
+        padding-top: 0.75rem;
+        margin-top: 0.65rem;
+        border-top: 1px solid var(--gris-borde);
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+      .panel-filtros.abierto {
+        display: block;
+      }
+      .btn-aplicar-movil {
+        display: block;
+      }
+      .controles-fila {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 560px) {
-      .controles-fila { grid-template-columns: 1fr; }
       .contenedor { grid-template-columns: 1fr; }
       .tarjeta-media { height: 245px; }
       .visor-principal { height: 270px; }
@@ -826,45 +922,53 @@
 </head>
 <body>
 
-  <header>
+  <header id="header-principal">
     <div class="header-inner">
       <div class="header-top">
         <div class="brand-block">
           <h1 id="titulo-web">Catálogo de Radios</h1>
+          <div class="contador-top" id="contador-resultados">Cargando equipos...</div>
         </div>
-        <div class="contador-top" id="contador-resultados">Cargando equipos...</div>
+        <button class="btn-menu-movil" id="btn-menu-movil" aria-expanded="false" aria-controls="panel-filtros">
+          <span id="txt-menu-movil">☰ Filtros</span>
+          <span class="badge-filtros" id="badge-filtros-movil">0</span>
+        </button>
       </div>
 
-      <div class="controles-fila">
-        <div class="input-wrap">
-          <span class="icono-buscar">🔍</span>
-          <input type="text" id="buscador" placeholder="Buscar marca, modelo o característica (ej: Drake, X6100, tubos, 30A)...">
-          <button class="btn-clear-input" id="btn-clear-search" title="Borrar búsqueda">✕</button>
+      <div class="panel-filtros" id="panel-filtros">
+        <div class="controles-fila">
+          <div class="input-wrap">
+            <span class="icono-buscar">🔍</span>
+            <input type="text" id="buscador" placeholder="Buscar marca, modelo o característica (ej: Drake, X6100, tubos, 30A)...">
+            <button class="btn-clear-input" id="btn-clear-search" title="Borrar búsqueda">✕</button>
+          </div>
+
+          <select id="filtro-marca" class="select-filtro" aria-label="Filtrar por marca">
+            <option value="todas">Todas las marcas</option>
+          </select>
+
+          <select id="filtro-categoria" class="select-filtro" aria-label="Filtrar por categoría">
+            <option value="todas">Todas las categorías</option>
+          </select>
+
+          <select id="filtro-orden" class="select-filtro" aria-label="Ordenar productos">
+            <option value="catalogo">Orden del catálogo</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="nombre-asc">Nombre: A → Z</option>
+          </select>
         </div>
 
-        <select id="filtro-marca" class="select-filtro" aria-label="Filtrar por marca">
-          <option value="todas">Todas las marcas</option>
-        </select>
+        <div class="pills-fila">
+          <button class="pill activo" data-epoca="todos">Todos</button>
+          <button class="pill" data-epoca="moderno">✨ Modernos</button>
+          <button class="pill" data-epoca="clasico">📻 Clásicos / Vintage</button>
+          <button class="pill" data-epoca="nuevo">🆕 Nuevos en caja</button>
+          <button class="pill pill-combos" id="btn-toggle-combos">🎁 Combos sugeridos</button>
+          <button class="btn-limpiar" id="btn-limpiar-filtros">✕ Limpiar filtros</button>
+        </div>
 
-        <select id="filtro-categoria" class="select-filtro" aria-label="Filtrar por categoría">
-          <option value="todas">Todas las categorías</option>
-        </select>
-
-        <select id="filtro-orden" class="select-filtro" aria-label="Ordenar productos">
-          <option value="catalogo">Orden del catálogo</option>
-          <option value="precio-asc">Precio: menor a mayor</option>
-          <option value="precio-desc">Precio: mayor a menor</option>
-          <option value="nombre-asc">Nombre: A → Z</option>
-        </select>
-      </div>
-
-      <div class="pills-fila">
-        <button class="pill activo" data-epoca="todos">Todos</button>
-        <button class="pill" data-epoca="moderno">✨ Modernos</button>
-        <button class="pill" data-epoca="clasico">📻 Clásicos / Vintage</button>
-        <button class="pill" data-epoca="nuevo">🆕 Nuevos en caja</button>
-        <button class="pill pill-combos" id="btn-toggle-combos">🎁 Combos sugeridos</button>
-        <button class="btn-limpiar" id="btn-limpiar-filtros">✕ Limpiar filtros</button>
+        <button class="btn-aplicar-movil" id="btn-aplicar-movil">Ver resultados</button>
       </div>
     </div>
   </header>
@@ -1269,14 +1373,23 @@
 
       // Actualizar contador y botón limpiar
       contadorEl.textContent = `Mostrando ${lista.length} de ${ITEMS.length} equipos`;
-      const hayFiltros = Boolean(
-        estado.texto.trim() ||
-        estado.marca !== 'todas' ||
-        estado.categoria !== 'todas' ||
-        estado.epoca !== 'todos' ||
-        estado.orden !== 'catalogo' ||
-        estado.comboActivo
-      );
+      const btnAplicarMovil = document.getElementById('btn-aplicar-movil');
+      if (btnAplicarMovil) {
+        btnAplicarMovil.textContent = `Ver ${lista.length} ${lista.length === 1 ? 'equipo' : 'equipos'}`;
+      }
+      const numFiltrosActivos =
+        (estado.texto.trim() ? 1 : 0) +
+        (estado.marca !== 'todas' ? 1 : 0) +
+        (estado.categoria !== 'todas' ? 1 : 0) +
+        (estado.epoca !== 'todos' ? 1 : 0) +
+        (estado.orden !== 'catalogo' ? 1 : 0) +
+        (estado.comboActivo ? 1 : 0);
+      const hayFiltros = numFiltrosActivos > 0;
+      const badgeMovil = document.getElementById('badge-filtros-movil');
+      if (badgeMovil) {
+        badgeMovil.textContent = numFiltrosActivos;
+        badgeMovil.classList.toggle('visible', hayFiltros);
+      }
       btnLimpiar.classList.toggle('visible', hayFiltros);
       btnClearSearch.classList.toggle('visible', Boolean(estado.texto.length));
 
@@ -1394,10 +1507,69 @@
       estado.combosAbiertos = !estado.combosAbiertos;
       combosPanel.classList.toggle('visible', estado.combosAbiertos);
       btnToggleCombos.classList.toggle('activo', estado.combosAbiertos);
+      if (estado.combosAbiertos && window.innerWidth <= 768) {
+        cerrarMenuMovil();
+        combosPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
 
     btnLimpiar.addEventListener('click', limpiarTodo);
     document.getElementById('btn-salir-combo').addEventListener('click', salirCombo);
+
+    // ---- Menú desplegable y auto-ocultar al bajar en móvil ----
+    const headerPrincipal = document.getElementById('header-principal');
+    const panelFiltros = document.getElementById('panel-filtros');
+    const btnMenuMovil = document.getElementById('btn-menu-movil');
+    const txtMenuMovil = document.getElementById('txt-menu-movil');
+
+    function abrirMenuMovil() {
+      panelFiltros.classList.add('abierto');
+      btnMenuMovil.classList.add('abierto');
+      btnMenuMovil.setAttribute('aria-expanded', 'true');
+      txtMenuMovil.textContent = '✕ Cerrar';
+      headerPrincipal.classList.remove('header-oculto');
+    }
+
+    function cerrarMenuMovil() {
+      panelFiltros.classList.remove('abierto');
+      btnMenuMovil.classList.remove('abierto');
+      btnMenuMovil.setAttribute('aria-expanded', 'false');
+      txtMenuMovil.textContent = '☰ Filtros';
+    }
+
+    btnMenuMovil.addEventListener('click', () => {
+      if (panelFiltros.classList.contains('abierto')) cerrarMenuMovil();
+      else abrirMenuMovil();
+    });
+
+    document.getElementById('btn-aplicar-movil').addEventListener('click', cerrarMenuMovil);
+
+    // Al elegir una píldora rápida en móvil, cerrar el menú para ver resultados de una vez
+    document.querySelectorAll('.pill[data-epoca]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (window.innerWidth <= 768) cerrarMenuMovil();
+      });
+    });
+
+    // Auto-ocultar encabezado al hacer scroll hacia abajo en móvil y mostrar al subir
+    let ultimoScrollY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      if (window.innerWidth > 768) {
+        headerPrincipal.classList.remove('header-oculto');
+        return;
+      }
+      if (panelFiltros.classList.contains('abierto')) {
+        headerPrincipal.classList.remove('header-oculto');
+        return;
+      }
+      const actualY = window.scrollY;
+      if (actualY > 90 && actualY > ultimoScrollY + 6) {
+        headerPrincipal.classList.add('header-oculto');
+      } else if (actualY < ultimoScrollY - 6 || actualY <= 60) {
+        headerPrincipal.classList.remove('header-oculto');
+      }
+      ultimoScrollY = actualY;
+    }, { passive: true });
 
     // ---- Modal de detalle ----
     let productoActualModal = null;
