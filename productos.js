@@ -542,5 +542,27 @@ const PRODUCTOS = [
     imagenes: [
       "fotos/49-kit-soporte-coaxiales-pl259/01-kit-completo.jpg"
     ]
+  },
+  {
+    id: 50,
+    nombre: "Tarjeta Filtro Pasa-Bajos (LPF) Original Kenwood TS-480SAT (X45-3650-00 B/3)",
+    precio: "$260.000",
+    descripcion: "Módulo original de Filtro Pasa-Bajos (LPF — Low-Pass Filter) perteneciente a la etapa final de 100 W del transceptor HF / 50 MHz Kenwood TS-480SAT (sección B/3 de la placa X45-3650-00, serigrafía PCB J72-0875-39). Entregado en bolsa rotulada.\n\n• Función: banco completo de filtros pasa-bajos multibanda para suprimir armónicos en transmisión en todas las bandas HF (160m a 10m) y 6 metros (50 MHz), hasta 100 W.\n• Componentes originales de fábrica: múltiples bobinas de aire y toroides RF, condensadores cerámicos de alta tensión y banco de relés de conmutación Omron G5V-1 (12V DC) y relés de potencia.\n• Ideal como repuesto original para reparación/mantenimiento de transceptores Kenwood TS-480SAT o para constructores de proyectos RF / amplificadores caseros de 100 W que requieran un banco LPF conmutado a 12V.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Kenwood+TS-480SAT+X45-3650-00+LPF",
+    imagenes: [
+      "fotos/50-kenwood-ts-480sat-lpf/01-tarjeta-lpf.jpg",
+      "fotos/50-kenwood-ts-480sat-lpf/02-bolsa-referencia.jpg"
+    ]
+  },
+  {
+    id: 51,
+    nombre: "Módulo Amplificador Lineal RF HF 600W LDMOS (NXP MRF300AN / MRF300BN) sobre Placa de Cobre",
+    precio: "$980.000",
+    marca: "NXP / LDMOS",
+    descripcion: "Módulo (pallet) amplificador lineal RF de potencia de estado sólido en configuración push-pull para bandas HF (1.8 – 30 MHz / diseño clase 500–600 W), ensamblado sobre una placa gruesa de cobre macizo (peso aprox. 800 g – 1 kg) para máxima transferencia térmica hacia un disipador de aluminio.\n\n• Etapa activa push-pull: pareja complementaria de transistores LDMOS de alta potencia marca NXP / Freescale en encapsulado TO-247 con pines espejados (arquitectura MRF300AN + MRF300BN, 300 W CW cada uno, alimentación típica 48–50 V DC, baja excitación ~5 W QRP).\n• Transformador de salida RF de banda ancha: diseño tipo línea de transmisión con 4 manguitos de ferrita de gran tamaño y bobinado en cable coaxial de teflón (PTFE) azul y blanco.\n• Etapa de alimentación y entrada: choque toroidal bifilar de cobre de alta corriente, transformador binocular de ferrita en la entrada y doble potenciómetro multivuelta (Bourns 3296) para ajuste independiente de bias por transistor.\n• Base térmica profesional: placa esparcidora de cobre sólido mecanizada con perforaciones de anclaje listas para montar sobre disipador principal (requiere fuente 48–50V DC, disipador externo y filtro pasa-bajos LPF para operar).\n• Nota: se ofrece sin probar en el estado visible en foto (se puede inspeccionar personalmente con cita previa en Chía).",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=MRF300AN+MRF300BN+600W+HF+amplifier+pallet",
+    imagenes: [
+      "fotos/51-amplificador-ldmos-600w-mrf300/01-pallet-ldmos-cobre.jpg"
+    ]
   }
 ];
