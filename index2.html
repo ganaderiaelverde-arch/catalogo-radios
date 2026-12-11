@@ -4,6 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo de Radios</title>
+  <meta name="description" content="Catálogo de equipos de radioafición, transceptores HF/VHF/UHF, amplificadores lineales, acopladores, fuentes y clásicos vintage en Chía, Cundinamarca. Ver y probar con cita previa y envío nacional asegurado.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Catálogo de Radios">
+  <meta property="og:title" content="Catálogo de Radios — Equipos HF, Clásicos Vintage y Accesorios RF">
+  <meta property="og:description" content="Transceptores modernos y clásicos (Drake, Yaesu, Xiegu, SGC, Elecraft, MFJ), amplificadores, fuentes y medidores en Chía, Cundinamarca. Cita previa y envío nacional asegurado.">
+  <meta property="og:url" content="https://catalogo-radios.vercel.app/">
+  <meta property="og:image" content="https://catalogo-radios.vercel.app/fotos/05-xiegu-x6100/01-frente.jpg">
+  <meta property="og:image:alt" content="Catálogo de equipos de radioafición y clásicos vintage">
+  <meta property="og:locale" content="es_CO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Catálogo de Radios — Equipos HF, Clásicos Vintage y Accesorios RF">
+  <meta name="twitter:description" content="Equipos de radioafición modernos y clásicos en Chía, Cundinamarca. Ver y probar con cita previa y envío nacional asegurado.">
+  <meta name="twitter:image" content="https://catalogo-radios.vercel.app/fotos/05-xiegu-x6100/01-frente.jpg">
   <style>
     :root {
       --bg-blanco: #ffffff;
@@ -138,7 +151,7 @@
     /* Buscador y controles */
     .controles-fila {
       display: grid;
-      grid-template-columns: minmax(220px, 1.8fr) repeat(3, minmax(150px, 1fr));
+      grid-template-columns: minmax(210px, 1.7fr) repeat(4, minmax(130px, 1fr));
       gap: 0.55rem;
       margin-bottom: 0.65rem;
     }
@@ -250,7 +263,6 @@
     }
 
     .btn-limpiar {
-      margin-left: auto;
       background: none;
       border: 1px dashed var(--acento-rojo);
       color: var(--acento-rojo);
@@ -263,6 +275,59 @@
     }
     .btn-limpiar.visible { display: inline-flex; align-items: center; gap: 0.3rem; }
     .btn-limpiar:hover { background: #fef2f2; }
+
+    .pill-vendidos {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+    }
+    .pill-vendidos.activo {
+      background: #334155;
+      color: #ffffff;
+      border-color: #334155;
+    }
+
+    .pills-util {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .moneda-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      border: 1px solid var(--gris-borde);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .moneda-btn {
+      border: none;
+      background: transparent;
+      color: var(--azul-secundario);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .moneda-btn.activo {
+      background: var(--azul-mar);
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(10, 37, 64, 0.25);
+    }
+
+    .precio-secundario {
+      display: inline-block;
+      margin-left: 0.38rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--texto-muted);
+    }
 
     /* Sección de Combos Sugeridos */
     .combos-panel {
@@ -595,6 +660,361 @@
       flex: 1;
     }
     .btn-whatsapp:hover { background: var(--acento-naranja); border-color: var(--acento-naranja); }
+
+    .btn-cotizar-card {
+      width: 100%;
+      margin-top: 0.45rem;
+      padding: 0.44rem 0.75rem;
+      border-radius: 8px;
+      border: 1.5px dashed #94a3b8;
+      background: #f8fafc;
+      color: var(--azul-secundario);
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+    .btn-cotizar-card:hover {
+      border-color: var(--verde-nuevo);
+      background: var(--verde-suave);
+      color: var(--verde-nuevo);
+    }
+    .btn-cotizar-card.agregado {
+      border-style: solid;
+      border-color: var(--verde-nuevo);
+      background: var(--verde-suave);
+      color: var(--verde-nuevo);
+    }
+
+    .tarjeta.en-cotizacion {
+      border-color: var(--verde-nuevo);
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.16);
+    }
+
+    .modal-acciones-sec {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .btn-sec-modal {
+      flex: 1;
+      min-width: 145px;
+      padding: 0.58rem 0.75rem;
+      font-size: 0.85rem;
+      background: var(--bg-blanco);
+      color: var(--azul-mar);
+      border: 1.5px solid var(--gris-borde);
+    }
+    .btn-sec-modal:hover {
+      border-color: var(--azul-mar);
+      background: var(--azul-suave);
+    }
+    .btn-sec-modal.agregado {
+      border-color: var(--verde-nuevo);
+      background: var(--verde-suave);
+      color: var(--verde-nuevo);
+    }
+
+    /* Barra flotante de cotización múltiple */
+    body.con-barra-cotizacion .pie-pagina {
+      padding-bottom: 4.5rem;
+    }
+
+    .barra-cotizacion {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 42;
+      background: var(--azul-mar);
+      color: #ffffff;
+      border-top: 3px solid var(--acento-naranja);
+      box-shadow: 0 -8px 28px rgba(10, 37, 64, 0.28);
+      transform: translateY(115%);
+      transition: transform 0.25s ease;
+      pointer-events: none;
+    }
+    .barra-cotizacion.visible {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .barra-cotizacion-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .cot-resumen {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .cot-badge {
+      background: var(--acento-naranja);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+    }
+
+    .cot-total-txt {
+      color: #fed7aa;
+      font-weight: 800;
+    }
+
+    .cot-acciones {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-cot-lista {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-cot-lista:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-cot-wa {
+      background: #16a34a;
+      color: #ffffff;
+      border: 1.5px solid #16a34a;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .btn-cot-wa:hover { background: #15803d; border-color: #15803d; }
+
+    .btn-cot-vaciar {
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid rgba(203, 213, 225, 0.35);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-cot-vaciar:hover { background: var(--acento-rojo); border-color: var(--acento-rojo); color: #ffffff; }
+
+    /* Modal de lista de cotización */
+    .modal-cot-contenido {
+      max-width: 640px;
+    }
+    .modal-cot-titulo {
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+      padding-right: 2.2rem;
+    }
+    .modal-cot-sub {
+      font-size: 0.85rem;
+      color: var(--texto-muted);
+      margin-bottom: 0.9rem;
+    }
+    .cot-lista-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-height: 48vh;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+      padding-right: 0.2rem;
+    }
+    .cot-item-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--gris-borde);
+      border-radius: 10px;
+      background: var(--gris-suave);
+    }
+    .cot-item-row img {
+      width: 58px;
+      height: 48px;
+      object-fit: contain;
+      background: #e2e8f0;
+      border-radius: 6px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .cot-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .cot-item-nombre {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--azul-mar);
+      cursor: pointer;
+    }
+    .cot-item-nombre:hover { color: var(--acento-naranja); }
+    .cot-item-precio {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--acento-naranja);
+    }
+    .btn-quitar-cot {
+      background: #ffffff;
+      color: var(--acento-rojo);
+      border: 1px solid #fecaca;
+      border-radius: 7px;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-quitar-cot:hover { background: #fef2f2; border-color: var(--acento-rojo); }
+
+    .cot-modal-pie {
+      border-top: 1.5px solid var(--gris-borde);
+      padding-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .cot-modal-total {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .cot-modal-total span:last-child { color: var(--acento-naranja); font-size: 1.15rem; }
+    .cot-modal-btns {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .cot-modal-btns .btn { flex: 1; min-width: 150px; }
+
+    /* Botones flotantes (Subir + WhatsApp rápido) */
+    .flotantes {
+      position: fixed;
+      right: 1.15rem;
+      bottom: 1.15rem;
+      z-index: 38;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.55rem;
+      transition: bottom 0.25s ease;
+    }
+    body.con-barra-cotizacion .flotantes {
+      bottom: 5.2rem;
+    }
+
+    .btn-flotante-subir {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1.5px solid var(--azul-mar);
+      background: var(--bg-blanco);
+      color: var(--azul-mar);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(10, 37, 64, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .btn-flotante-subir.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .btn-flotante-subir:hover {
+      background: var(--azul-mar);
+      color: #ffffff;
+    }
+
+    .btn-flotante-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-flotante-wa:hover {
+      background: #15803d;
+      transform: translateY(-2px);
+    }
+    .btn-flotante-wa svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Toast discreto de notificaciones */
+    .toast-aviso {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--azul-mar);
+      color: #ffffff;
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(10, 37, 64, 0.32);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast-aviso.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    body.con-barra-cotizacion .toast-aviso {
+      bottom: 5.5rem;
+    }
 
     /* Estado vacío */
     .estado-vacio {
@@ -1017,10 +1437,13 @@
     }
 
     /* Responsive */
-    @media (max-width: 900px) {
-      .aviso-venta { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 1080px) {
       .controles-fila { grid-template-columns: 1fr 1fr; }
       .input-wrap { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 900px) {
+      .aviso-venta { grid-template-columns: repeat(2, 1fr); }
       .modal-layout { grid-template-columns: 1fr; }
       .visor-principal { height: 320px; }
     }
@@ -1070,6 +1493,30 @@
       .controles-fila {
         grid-template-columns: 1fr;
       }
+      .pills-util {
+        margin-left: 0;
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 0.2rem;
+      }
+      .btn-flotante-wa .txt-wa-flot {
+        display: none;
+      }
+      .btn-flotante-wa {
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        justify-content: center;
+      }
+      body.con-barra-cotizacion .pie-pagina {
+        padding-bottom: 6.5rem;
+      }
+      body.con-barra-cotizacion .flotantes {
+        bottom: 6.8rem;
+      }
+      body.con-barra-cotizacion .toast-aviso {
+        bottom: 7rem;
+      }
     }
 
     @media (max-width: 560px) {
@@ -1112,6 +1559,13 @@
             <option value="todas">Todas las categorías</option>
           </select>
 
+          <select id="filtro-precio" class="select-filtro" aria-label="Filtrar por rango de presupuesto">
+            <option value="todos">Cualquier precio</option>
+            <option value="hasta-300">Hasta $300.000</option>
+            <option value="300-1000">$300.000 – $1.000.000</option>
+            <option value="mas-1000">Más de $1.000.000</option>
+          </select>
+
           <select id="filtro-orden" class="select-filtro" aria-label="Ordenar productos">
             <option value="catalogo">Orden del catálogo</option>
             <option value="precio-asc">Precio: menor a mayor</option>
@@ -1126,7 +1580,14 @@
           <button class="pill" data-epoca="clasico">📻 Clásicos / Vintage</button>
           <button class="pill" data-epoca="nuevo">🆕 Nuevos en caja</button>
           <button class="pill pill-combos" id="btn-toggle-combos">🎁 Combos sugeridos</button>
-          <button class="btn-limpiar" id="btn-limpiar-filtros">✕ Limpiar filtros</button>
+          <button class="pill pill-vendidos" id="btn-ocultar-vendidos" style="display:none;">👁️ Ocultar vendidos</button>
+          <div class="pills-util">
+            <div class="moneda-switch" role="group" aria-label="Cambiar moneda">
+              <button type="button" class="moneda-btn activo" data-moneda="COP" title="Precios en Pesos Colombianos">COP</button>
+              <button type="button" class="moneda-btn" data-moneda="USD" title="Referencia aproximada en Dólares (USD)">USD</button>
+            </div>
+            <button class="btn-limpiar" id="btn-limpiar-filtros">✕ Limpiar filtros</button>
+          </div>
         </div>
 
         <button class="btn-aplicar-movil" id="btn-aplicar-movil">Ver resultados</button>
@@ -1215,10 +1676,61 @@
           <div class="modal-nota-venta" id="modal-nota-venta"></div>
           <a id="modal-link" href="#" target="_blank" class="link-ref">Ver referencia en eBay / Fabricante ↗</a>
           <a id="modal-wa" href="#" target="_blank" class="btn btn-whatsapp">Consultar / Pedir por WhatsApp</a>
+          <div class="modal-acciones-sec">
+            <button type="button" class="btn btn-sec-modal" id="modal-btn-cotizar" onclick="toggleCotizarDesdeModal()">+ Agregar a cotización</button>
+            <button type="button" class="btn btn-sec-modal" id="modal-btn-compartir" onclick="compartirEquipoActual()">🔗 Compartir enlace</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Modal de lista de cotización múltiple -->
+  <div class="modal" id="modal-cotizacion" role="dialog" aria-modal="true" aria-label="Mi cotización">
+    <div class="modal-contenido modal-cot-contenido">
+      <button class="cerrar-modal" onclick="cerrarModalCotizacion()" aria-label="Cerrar">✕</button>
+      <h2 class="modal-cot-titulo">🧾 Mi lista de cotización</h2>
+      <p class="modal-cot-sub">Revisa los equipos seleccionados y envía una sola consulta por WhatsApp.</p>
+      <div class="cot-lista-items" id="cot-lista-items"></div>
+      <div class="cot-modal-pie">
+        <div class="cot-modal-total">
+          <span>Suma de referencia:</span>
+          <span id="cot-modal-total-valor">$0</span>
+        </div>
+        <div class="cot-modal-btns">
+          <button type="button" class="btn btn-detalles" onclick="vaciarCotizacion()">Vaciar lista</button>
+          <a id="cot-modal-wa" href="#" target="_blank" class="btn btn-whatsapp" style="background:#16a34a; border-color:#16a34a;">Enviar cotización por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra flotante inferior de cotización -->
+  <div class="barra-cotizacion" id="barra-cotizacion" aria-live="polite">
+    <div class="barra-cotizacion-inner">
+      <div class="cot-resumen">
+        <span class="cot-badge" id="cot-count-badge">0 equipos</span>
+        <span>En tu cotización · Total ref: <span class="cot-total-txt" id="cot-total-barra">$0</span></span>
+      </div>
+      <div class="cot-acciones">
+        <button type="button" class="btn-cot-lista" onclick="abrirModalCotizacion()">Ver lista</button>
+        <a id="cot-barra-wa" href="#" target="_blank" class="btn-cot-wa">💬 Cotizar por WhatsApp</a>
+        <button type="button" class="btn-cot-vaciar" onclick="vaciarCotizacion()" title="Vaciar cotización">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botones flotantes (Subir + WhatsApp rápido) -->
+  <div class="flotantes" aria-label="Accesos rápidos">
+    <button type="button" class="btn-flotante-subir" id="btn-subir" title="Volver arriba" aria-label="Volver arriba">↑</button>
+    <a id="btn-wa-flotante" href="#" target="_blank" class="btn-flotante-wa" title="Escribir por WhatsApp" aria-label="Escribir por WhatsApp">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.84 3 3 8.83 3 16.02c0 2.3.6 4.54 1.75 6.51L3 29l6.65-1.74a12.97 12.97 0 0 0 6.39 1.66h.01c7.19 0 13.03-5.83 13.03-13.02C29.08 8.83 23.23 3 16.04 3zm7.58 18.42c-.32.9-1.87 1.73-2.59 1.84-.66.1-1.5.14-2.42-.15-.56-.18-1.27-.42-2.18-.81-3.84-1.66-6.35-5.54-6.54-5.79-.19-.25-1.56-2.07-1.56-3.95 0-1.88.99-2.81 1.34-3.19.35-.38.76-.48 1.02-.48.25 0 .51.01.73.02.23.01.55-.09.86.66.32.76 1.08 2.64 1.18 2.83.09.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.4-.17.78.22.38.99 1.63 2.12 2.64 1.46 1.3 2.69 1.7 3.07 1.89.38.19.6.16.82-.1.22-.25.95-1.11 1.2-1.49.25-.38.51-.32.86-.19.35.13 2.23 1.05 2.61 1.24.38.19.64.29.73.45.1.16.1.92-.22 1.82z"/></svg>
+      <span class="txt-wa-flot">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Aviso flotante (toast) -->
+  <div class="toast-aviso" id="toast-aviso" role="status" aria-live="polite"></div>
 
   <!-- Visor Lightbox Pantalla Completa + Zoom -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
@@ -1257,8 +1769,45 @@
       return limpio ? parseInt(limpio, 10) : 0;
     }
 
+    const TASA_USD = 3520;
+
     function formatoCOP(num) {
       return '$' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function formatoUSD(num) {
+      const usd = Math.max(1, Math.round(num / TASA_USD));
+      return 'US$ ' + usd.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' USD';
+    }
+
+    function formatoPrecioTexto(num, precioOriginal) {
+      if (estado.moneda === 'USD') return formatoUSD(num);
+      return precioOriginal || formatoCOP(num);
+    }
+
+    function formatoPrecioHtml(num, precioOriginal) {
+      if (estado.moneda === 'USD') {
+        return `${formatoUSD(num)}<span class="precio-secundario">(${precioOriginal || formatoCOP(num)} COP)</span>`;
+      }
+      return precioOriginal || formatoCOP(num);
+    }
+
+    let toastTimer = null;
+    function mostrarToast(msg) {
+      const el = document.getElementById('toast-aviso');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('visible'), 2600);
+    }
+
+    function actualizarBodyOverflow() {
+      const algunoAbierto =
+        document.getElementById('modal-detalle').classList.contains('activo') ||
+        document.getElementById('modal-cotizacion').classList.contains('activo') ||
+        document.getElementById('lightbox').classList.contains('activo');
+      document.body.style.overflow = algunoAbierto ? 'hidden' : '';
     }
 
     // Clasificación automática inteligente (compatible con productos.js actual y futuros productos)
@@ -1344,15 +1893,17 @@
       const categoria = detectarCategoria(p);
       const epoca = detectarEpoca(p, marca);
       const esNuevo = detectarNuevo(p);
+      const vendido = Boolean(p.vendido);
       return {
         ...p,
+        vendido,
         ordenOriginal: idx,
         precioNum: parsePrecio(p.precio),
         marca,
         categoria,
         epoca,
         esNuevo,
-        textoBusqueda: normalizar([p.nombre, p.descripcion, marca, categoria, epoca, esNuevo ? 'nuevo' : 'usado'].join(' '))
+        textoBusqueda: normalizar([p.nombre, p.descripcion, marca, categoria, epoca, esNuevo ? 'nuevo' : 'usado', vendido ? 'vendido' : 'disponible'].join(' '))
       };
     });
 
@@ -1399,8 +1950,11 @@
       texto: '',
       marca: 'todas',
       categoria: 'todas',
+      precio: 'todos', // todos | hasta-300 | 300-1000 | mas-1000
       epoca: 'todos', // todos | moderno | clasico | nuevo
       orden: 'catalogo',
+      ocultarVendidos: false,
+      moneda: 'COP', // COP | USD
       comboActivo: null,
       combosAbiertos: false
     };
@@ -1411,13 +1965,154 @@
     const btnClearSearch = document.getElementById('btn-clear-search');
     const selMarca = document.getElementById('filtro-marca');
     const selCategoria = document.getElementById('filtro-categoria');
+    const selPrecio = document.getElementById('filtro-precio');
     const selOrden = document.getElementById('filtro-orden');
     const contadorEl = document.getElementById('contador-resultados');
     const btnLimpiar = document.getElementById('btn-limpiar-filtros');
     const btnToggleCombos = document.getElementById('btn-toggle-combos');
+    const btnOcultarVendidos = document.getElementById('btn-ocultar-vendidos');
     const combosPanel = document.getElementById('combos-panel');
     const combosGrid = document.getElementById('combos-grid');
     const bannerCombo = document.getElementById('banner-combo');
+
+    // Estado de cotización múltiple (persistente en localStorage)
+    const STORAGE_COT_KEY = 'catalogo_cotizacion_v1';
+    let cotizacionIds = [];
+    try {
+      const guardado = JSON.parse(localStorage.getItem(STORAGE_COT_KEY) || '[]');
+      if (Array.isArray(guardado)) {
+        cotizacionIds = guardado.filter(id => {
+          const item = ITEMS.find(i => i.id === id);
+          return item && !item.vendido;
+        });
+      }
+    } catch (e) {
+      cotizacionIds = [];
+    }
+
+    function guardarCotizacion() {
+      try {
+        localStorage.setItem(STORAGE_COT_KEY, JSON.stringify(cotizacionIds));
+      } catch (e) {}
+    }
+
+    function estaEnCotizacion(id) {
+      return cotizacionIds.includes(id);
+    }
+
+    function obtenerItemsCotizacion() {
+      return cotizacionIds
+        .map(id => ITEMS.find(i => i.id === id))
+        .filter(item => item && !item.vendido);
+    }
+
+    function crearLinkWhatsAppCotizacion(items) {
+      const suma = items.reduce((acc, it) => acc + it.precioNum, 0);
+      const lista = items.map((i, idx) => `${idx + 1}. ${i.nombre} (${i.precio})`).join('\n');
+      const texto = `Hola, armé esta lista de cotización en el Catálogo de Radios:\n\n${lista}\n\nSuma de referencia: ${formatoCOP(suma)} COP.\n¿Están disponibles y qué precio manejan por estos equipos?`;
+      return `https://wa.me/${CONFIG.telefonoWhatsApp}?text=${encodeURIComponent(texto)}`;
+    }
+
+    function actualizarBarraCotizacion() {
+      const items = obtenerItemsCotizacion();
+      const barra = document.getElementById('barra-cotizacion');
+      const visible = items.length > 0;
+      barra.classList.toggle('visible', visible);
+      document.body.classList.toggle('con-barra-cotizacion', visible);
+      if (!visible) return;
+
+      const suma = items.reduce((acc, it) => acc + it.precioNum, 0);
+      document.getElementById('cot-count-badge').textContent =
+        `${items.length} ${items.length === 1 ? 'equipo' : 'equipos'}`;
+      document.getElementById('cot-total-barra').textContent = formatoPrecioTexto(suma);
+      document.getElementById('cot-barra-wa').href = crearLinkWhatsAppCotizacion(items);
+    }
+
+    function actualizarBotonCotizarModal() {
+      const btn = document.getElementById('modal-btn-cotizar');
+      if (!btn || !productoActualModal) return;
+      if (productoActualModal.vendido) {
+        btn.style.display = 'none';
+        return;
+      }
+      btn.style.display = 'inline-flex';
+      const agregado = estaEnCotizacion(productoActualModal.id);
+      btn.classList.toggle('agregado', agregado);
+      btn.textContent = agregado ? '✓ En mi cotización' : '+ Agregar a cotización';
+    }
+
+    function toggleCotizar(id) {
+      const prod = ITEMS.find(i => i.id === id);
+      if (!prod || prod.vendido) return;
+      if (estaEnCotizacion(id)) {
+        cotizacionIds = cotizacionIds.filter(x => x !== id);
+        mostrarToast('Quitado de tu cotización');
+      } else {
+        cotizacionIds.push(id);
+        mostrarToast('✓ Agregado a tu cotización');
+      }
+      guardarCotizacion();
+      actualizarBarraCotizacion();
+      actualizarBotonCotizarModal();
+      aplicarFiltros();
+      if (document.getElementById('modal-cotizacion').classList.contains('activo')) {
+        renderizarModalCotizacion();
+      }
+    }
+
+    function toggleCotizarDesdeModal() {
+      if (!productoActualModal) return;
+      toggleCotizar(productoActualModal.id);
+    }
+
+    function vaciarCotizacion() {
+      cotizacionIds = [];
+      guardarCotizacion();
+      actualizarBarraCotizacion();
+      actualizarBotonCotizarModal();
+      cerrarModalCotizacion();
+      aplicarFiltros();
+      mostrarToast('Lista de cotización vaciada');
+    }
+
+    function renderizarModalCotizacion() {
+      const items = obtenerItemsCotizacion();
+      const cont = document.getElementById('cot-lista-items');
+      if (!items.length) {
+        cerrarModalCotizacion();
+        return;
+      }
+      const suma = items.reduce((acc, it) => acc + it.precioNum, 0);
+      cont.innerHTML = items.map(it => `
+        <div class="cot-item-row">
+          <img src="${it.imagenes[0]}" alt="${it.nombre}" onclick="cerrarModalCotizacion(); abrirModal(${it.id})">
+          <div class="cot-item-info">
+            <div class="cot-item-nombre" onclick="cerrarModalCotizacion(); abrirModal(${it.id})">${it.nombre}</div>
+            <div class="cot-item-precio">${formatoPrecioHtml(it.precioNum, it.precio)}</div>
+          </div>
+          <button type="button" class="btn-quitar-cot" onclick="toggleCotizar(${it.id})">Quitar</button>
+        </div>
+      `).join('');
+      document.getElementById('cot-modal-total-valor').innerHTML = formatoPrecioHtml(suma);
+      document.getElementById('cot-modal-wa').href = crearLinkWhatsAppCotizacion(items);
+    }
+
+    function abrirModalCotizacion() {
+      const items = obtenerItemsCotizacion();
+      if (!items.length) return;
+      renderizarModalCotizacion();
+      document.getElementById('modal-cotizacion').classList.add('activo');
+      actualizarBodyOverflow();
+    }
+
+    function cerrarModalCotizacion() {
+      document.getElementById('modal-cotizacion').classList.remove('activo');
+      actualizarBodyOverflow();
+    }
+
+    document.getElementById('modal-cotizacion').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-cotizacion') cerrarModalCotizacion();
+    });
 
     // Poblar selects dinámicamente con conteos
     function poblarSelects() {
@@ -1447,6 +2142,20 @@
         });
 
       btnToggleCombos.textContent = `🎁 Combos sugeridos (${COMBOS_DEFINICION.length})`;
+
+      const totalVendidos = ITEMS.filter(i => i.vendido).length;
+      if (totalVendidos > 0 && btnOcultarVendidos) {
+        btnOcultarVendidos.style.display = 'inline-flex';
+        actualizarBotonVendidos(totalVendidos);
+      }
+    }
+
+    function actualizarBotonVendidos(totalVendidos) {
+      const n = typeof totalVendidos === 'number' ? totalVendidos : ITEMS.filter(i => i.vendido).length;
+      btnOcultarVendidos.classList.toggle('activo', estado.ocultarVendidos);
+      btnOcultarVendidos.textContent = estado.ocultarVendidos
+        ? `✓ Vendidos ocultos (${n})`
+        : `👁️ Ocultar vendidos (${n})`;
     }
 
     function crearLinkWhatsApp(producto) {
@@ -1472,7 +2181,7 @@
           <div class="combo-thumbs">${thumbsHtml}</div>
           <div class="combo-titulo">${combo.titulo}</div>
           <div class="combo-desc">${combo.descripcion}</div>
-          <div class="combo-total">${combo.items.length} equipos · Suma ref: ${formatoCOP(combo.suma)}</div>
+          <div class="combo-total">${combo.items.length} equipos · Suma ref: ${formatoPrecioTexto(combo.suma)}</div>
           <div class="combo-acciones">
             <button class="btn btn-detalles" onclick="activarCombo('${combo.id}')">Ver equipos</button>
             <a href="${crearLinkWhatsAppCombo(combo)}" target="_blank" class="btn btn-whatsapp">Cotizar combo</a>
@@ -1487,10 +2196,12 @@
       estado.texto = '';
       estado.marca = 'todas';
       estado.categoria = 'todas';
+      estado.precio = 'todos';
       estado.epoca = 'todos';
       buscador.value = '';
       selMarca.value = 'todas';
       selCategoria.value = 'todas';
+      selPrecio.value = 'todos';
       actualizarPills();
       renderizarCombos();
       aplicarFiltros();
@@ -1526,10 +2237,10 @@
         : null;
 
       if (comboObj) {
-        lista = comboObj.items;
+        lista = [...comboObj.items];
         bannerCombo.classList.add('visible');
         document.getElementById('banner-combo-texto').innerHTML =
-          `<strong>${comboObj.titulo}</strong> — Mostrando los ${comboObj.items.length} equipos incluidos (suma de referencia: ${formatoCOP(comboObj.suma)})`;
+          `<strong>${comboObj.titulo}</strong> — Mostrando los ${comboObj.items.length} equipos incluidos (suma de referencia: ${formatoPrecioTexto(comboObj.suma)})`;
         document.getElementById('banner-combo-wa').href = crearLinkWhatsAppCombo(comboObj);
       } else {
         bannerCombo.classList.remove('visible');
@@ -1547,6 +2258,14 @@
           lista = lista.filter(p => p.categoria === estado.categoria);
         }
 
+        if (estado.precio === 'hasta-300') {
+          lista = lista.filter(p => p.precioNum <= 300000);
+        } else if (estado.precio === '300-1000') {
+          lista = lista.filter(p => p.precioNum > 300000 && p.precioNum <= 1000000);
+        } else if (estado.precio === 'mas-1000') {
+          lista = lista.filter(p => p.precioNum > 1000000);
+        }
+
         if (estado.epoca === 'moderno') {
           lista = lista.filter(p => p.epoca === 'moderno');
         } else if (estado.epoca === 'clasico') {
@@ -1554,18 +2273,22 @@
         } else if (estado.epoca === 'nuevo') {
           lista = lista.filter(p => p.esNuevo);
         }
+
+        if (estado.ocultarVendidos) {
+          lista = lista.filter(p => !p.vendido);
+        }
       }
 
-      // Ordenamiento
-      if (estado.orden === 'precio-asc') {
-        lista.sort((a, b) => a.precioNum - b.precioNum);
-      } else if (estado.orden === 'precio-desc') {
-        lista.sort((a, b) => b.precioNum - a.precioNum);
-      } else if (estado.orden === 'nombre-asc') {
-        lista.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
-      } else if (!comboObj) {
-        lista.sort((a, b) => a.ordenOriginal - b.ordenOriginal);
-      }
+      // Ordenamiento (siempre mantiene los vendidos al final)
+      lista.sort((a, b) => {
+        const difVendido = (a.vendido ? 1 : 0) - (b.vendido ? 1 : 0);
+        if (difVendido !== 0) return difVendido;
+        if (estado.orden === 'precio-asc') return a.precioNum - b.precioNum;
+        if (estado.orden === 'precio-desc') return b.precioNum - a.precioNum;
+        if (estado.orden === 'nombre-asc') return a.nombre.localeCompare(b.nombre, 'es');
+        if (!comboObj) return a.ordenOriginal - b.ordenOriginal;
+        return 0;
+      });
 
       // Actualizar contador y botón limpiar
       contadorEl.textContent = `Mostrando ${lista.length} de ${ITEMS.length} equipos`;
@@ -1577,8 +2300,10 @@
         (estado.texto.trim() ? 1 : 0) +
         (estado.marca !== 'todas' ? 1 : 0) +
         (estado.categoria !== 'todas' ? 1 : 0) +
+        (estado.precio !== 'todos' ? 1 : 0) +
         (estado.epoca !== 'todos' ? 1 : 0) +
         (estado.orden !== 'catalogo' ? 1 : 0) +
+        (estado.ocultarVendidos ? 1 : 0) +
         (estado.comboActivo ? 1 : 0);
       const hayFiltros = numFiltrosActivos > 0;
       const badgeMovil = document.getElementById('badge-filtros-movil');
@@ -1608,7 +2333,8 @@
       lista.forEach(prod => {
         const card = document.createElement('article');
         const esVendido = Boolean(prod.vendido);
-        card.className = 'tarjeta' + (esVendido ? ' vendido' : '');
+        const enCot = !esVendido && estaEnCotizacion(prod.id);
+        card.className = 'tarjeta' + (esVendido ? ' vendido' : '') + (enCot ? ' en-cotizacion' : '');
         const numFotos = prod.imagenes.length;
         const badgeFotosHtml = numFotos > 1
           ? `<span class="badge-fotos">📷 ${numFotos} fotos</span>`
@@ -1616,12 +2342,16 @@
         const cintaVendidoHtml = esVendido
           ? '<span class="cinta-vendido">VENDIDO</span>'
           : '';
+        const precioMostrado = formatoPrecioHtml(prod.precioNum, prod.precio);
         const precioHtml = esVendido
-          ? `<div class="precio precio-vendido"><span class="precio-tachado">${prod.precio}</span><span class="sello-vendido-texto">Vendido</span></div>`
-          : `<div class="precio">${prod.precio}</div>`;
+          ? `<div class="precio precio-vendido"><span class="precio-tachado">${formatoPrecioTexto(prod.precioNum, prod.precio)}</span><span class="sello-vendido-texto">Vendido</span></div>`
+          : `<div class="precio">${precioMostrado}</div>`;
         const accionDerechaHtml = esVendido
           ? `<span class="btn btn-vendido">Vendido</span>`
           : `<a href="${crearLinkWhatsApp(prod)}" target="_blank" class="btn btn-whatsapp">WhatsApp</a>`;
+        const btnCotizarHtml = esVendido
+          ? ''
+          : `<button type="button" class="btn-cotizar-card ${enCot ? 'agregado' : ''}" onclick="toggleCotizar(${prod.id})">${enCot ? '✓ En tu cotización (quitar)' : '+ Agregar a mi cotización'}</button>`;
         card.innerHTML = `
           <div class="tarjeta-media" onclick="abrirModal(${prod.id})">
             ${cintaVendidoHtml}
@@ -1638,6 +2368,7 @@
               <button class="btn btn-detalles" onclick="abrirModal(${prod.id})">Detalles y fotos</button>
               ${accionDerechaHtml}
             </div>
+            ${btnCotizarHtml}
           </div>
         `;
         grid.appendChild(card);
@@ -1654,16 +2385,45 @@
       estado.texto = '';
       estado.marca = 'todas';
       estado.categoria = 'todas';
+      estado.precio = 'todos';
       estado.epoca = 'todos';
       estado.orden = 'catalogo';
+      estado.ocultarVendidos = false;
       estado.comboActivo = null;
       buscador.value = '';
       selMarca.value = 'todas';
       selCategoria.value = 'todas';
+      selPrecio.value = 'todos';
       selOrden.value = 'catalogo';
       actualizarPills();
+      actualizarBotonVendidos();
       renderizarCombos();
       aplicarFiltros();
+    }
+
+    function cambiarMoneda(nuevaMoneda) {
+      if (estado.moneda === nuevaMoneda) return;
+      estado.moneda = nuevaMoneda;
+      document.querySelectorAll('.moneda-btn').forEach(btn => {
+        btn.classList.toggle('activo', btn.dataset.moneda === nuevaMoneda);
+      });
+      renderizarCombos();
+      aplicarFiltros();
+      actualizarBarraCotizacion();
+      if (document.getElementById('modal-cotizacion').classList.contains('activo')) {
+        renderizarModalCotizacion();
+      }
+      if (document.getElementById('modal-detalle').classList.contains('activo') && productoActualModal) {
+        actualizarPrecioModal(productoActualModal);
+      }
+      if (document.getElementById('lightbox').classList.contains('activo') && productoActualLB) {
+        actualizarVistaLightbox();
+      }
+      if (nuevaMoneda === 'USD') {
+        mostrarToast(`Mostrando referencia en USD (1 USD ≈ ${formatoCOP(TASA_USD)} COP)`);
+      } else {
+        mostrarToast('Mostrando precios en Pesos Colombianos (COP)');
+      }
     }
 
     // Eventos de filtros
@@ -1695,9 +2455,28 @@
       aplicarFiltros();
     });
 
+    selPrecio.addEventListener('change', (e) => {
+      estado.comboActivo = null;
+      estado.precio = e.target.value;
+      actualizarPills();
+      aplicarFiltros();
+    });
+
     selOrden.addEventListener('change', (e) => {
       estado.orden = e.target.value;
       aplicarFiltros();
+    });
+
+    btnOcultarVendidos.addEventListener('click', () => {
+      estado.comboActivo = null;
+      estado.ocultarVendidos = !estado.ocultarVendidos;
+      actualizarBotonVendidos();
+      actualizarPills();
+      aplicarFiltros();
+    });
+
+    document.querySelectorAll('.moneda-btn').forEach(btn => {
+      btn.addEventListener('click', () => cambiarMoneda(btn.dataset.moneda));
     });
 
     document.querySelectorAll('.pill[data-epoca]').forEach(btn => {
@@ -1758,18 +2537,27 @@
       });
     });
 
-    // Auto-ocultar encabezado al hacer scroll hacia abajo en móvil y mostrar al subir
+    // Auto-ocultar encabezado al hacer scroll hacia abajo en móvil y mostrar botón Subir
+    const btnSubir = document.getElementById('btn-subir');
+    btnSubir.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
     let ultimoScrollY = window.scrollY;
     window.addEventListener('scroll', () => {
+      const actualY = window.scrollY;
+      btnSubir.classList.toggle('visible', actualY > 400);
+
       if (window.innerWidth > 768) {
         headerPrincipal.classList.remove('header-oculto');
+        ultimoScrollY = actualY;
         return;
       }
       if (panelFiltros.classList.contains('abierto')) {
         headerPrincipal.classList.remove('header-oculto');
+        ultimoScrollY = actualY;
         return;
       }
-      const actualY = window.scrollY;
       if (actualY > 90 && actualY > ultimoScrollY + 6) {
         headerPrincipal.classList.add('header-oculto');
       } else if (actualY < ultimoScrollY - 6 || actualY <= 60) {
@@ -1778,11 +2566,61 @@
       ultimoScrollY = actualY;
     }, { passive: true });
 
-    // ---- Modal de detalle ----
+    // ---- Modal de detalle + Enlace directo (#equipo-ID) + Compartir ----
     let productoActualModal = null;
     let fotoIdxModal = 0;
 
-    function abrirModal(id) {
+    function actualizarPrecioModal(prod) {
+      const modalPrecioEl = document.getElementById('modal-precio');
+      if (prod.vendido) {
+        modalPrecioEl.innerHTML = `<span class="precio-tachado">${formatoPrecioTexto(prod.precioNum, prod.precio)}</span> <span class="sello-vendido-texto">Vendido</span>`;
+      } else {
+        modalPrecioEl.innerHTML = formatoPrecioHtml(prod.precioNum, prod.precio);
+      }
+    }
+
+    function obtenerUrlEquipo(id) {
+      const base = window.location.origin === 'null'
+        ? window.location.href.split('#')[0]
+        : window.location.origin + window.location.pathname;
+      return `${base}#equipo-${id}`;
+    }
+
+    async function compartirEquipoActual() {
+      if (!productoActualModal) return;
+      const prod = productoActualModal;
+      const url = obtenerUrlEquipo(prod.id);
+      const texto = `${prod.nombre} (${prod.precio}) — ${CONFIG.nombreCatalogo}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: prod.nombre, text: texto, url });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = url;
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          document.body.removeChild(tmp);
+        }
+        mostrarToast('🔗 Enlace del equipo copiado para compartir');
+      } catch (e) {
+        mostrarToast('Enlace: ' + url);
+      }
+    }
+
+    function abrirModal(id, actualizarHash = true) {
       const prod = ITEMS.find(p => p.id === id);
       if (!prod) return;
       productoActualModal = prod;
@@ -1790,12 +2628,7 @@
 
       document.getElementById('modal-etiquetas').innerHTML = renderizarEtiquetasHtml(prod);
       document.getElementById('modal-titulo').textContent = prod.nombre;
-      const modalPrecioEl = document.getElementById('modal-precio');
-      if (prod.vendido) {
-        modalPrecioEl.innerHTML = `<span class="precio-tachado">${prod.precio}</span> <span class="sello-vendido-texto">Vendido</span>`;
-      } else {
-        modalPrecioEl.textContent = prod.precio;
-      }
+      actualizarPrecioModal(prod);
       document.getElementById('modal-desc').textContent = prod.descripcion;
 
       const notaEl = document.getElementById('modal-nota-venta');
@@ -1825,9 +2658,16 @@
         modalWaEl.textContent = 'Consultar / Pedir por WhatsApp';
       }
 
+      actualizarBotonCotizarModal();
       actualizarVistaModal();
       document.getElementById('modal-detalle').classList.add('activo');
-      document.body.style.overflow = 'hidden';
+      actualizarBodyOverflow();
+
+      if (actualizarHash && window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState(null, '', '#equipo-' + prod.id);
+        } catch (e) {}
+      }
     }
 
     function actualizarVistaModal() {
@@ -1860,12 +2700,26 @@
       actualizarVistaModal();
     }
 
-    function cerrarModal() {
+    function cerrarModal(limpiarHash = true) {
       document.getElementById('modal-detalle').classList.remove('activo');
-      if (!document.getElementById('lightbox').classList.contains('activo')) {
-        document.body.style.overflow = '';
+      actualizarBodyOverflow();
+      if (limpiarHash && window.location.hash.startsWith('#equipo-') && window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        } catch (e) {}
       }
     }
+
+    function verificarHashEquipo() {
+      const m = window.location.hash.match(/^#equipo-(\d+)$/);
+      if (m) {
+        const id = parseInt(m[1], 10);
+        if (ITEMS.some(p => p.id === id)) {
+          abrirModal(id, false);
+        }
+      }
+    }
+    window.addEventListener('hashchange', verificarHashEquipo);
 
     // Cerrar modal al hacer clic fuera del recuadro
     document.getElementById('modal-detalle').addEventListener('click', (e) => {
@@ -1894,13 +2748,13 @@
       lbZoomed = false;
       actualizarVistaLightbox();
       document.getElementById('lightbox').classList.add('activo');
-      document.body.style.overflow = 'hidden';
+      actualizarBodyOverflow();
     }
 
     function actualizarVistaLightbox() {
       if (!productoActualLB) return;
       const imgs = productoActualLB.imagenes;
-      document.getElementById('lb-titulo').textContent = `${productoActualLB.nombre} (${productoActualLB.precio})`;
+      document.getElementById('lb-titulo').textContent = `${productoActualLB.nombre} (${formatoPrecioTexto(productoActualLB.precioNum, productoActualLB.precio)})`;
       document.getElementById('lb-contador').textContent = `${fotoIdxLB + 1} / ${imgs.length}`;
       const lbImg = document.getElementById('lb-img');
       lbImg.src = imgs[fotoIdxLB];
@@ -1945,9 +2799,7 @@
     function cerrarLightbox() {
       document.getElementById('lightbox').classList.remove('activo');
       lbZoomed = false;
-      if (!document.getElementById('modal-detalle').classList.contains('activo')) {
-        document.body.style.overflow = '';
-      }
+      actualizarBodyOverflow();
     }
 
     // Cerrar lightbox al tocar fondo vacío (solo si no está con zoom)
@@ -1958,11 +2810,14 @@
     // Atajos de teclado (Esc, flechas izquierda/derecha)
     document.addEventListener('keydown', (e) => {
       const lbActivo = document.getElementById('lightbox').classList.contains('activo');
+      const cotActivo = document.getElementById('modal-cotizacion').classList.contains('activo');
       const modalActivo = document.getElementById('modal-detalle').classList.contains('activo');
       if (lbActivo) {
         if (e.key === 'Escape') cerrarLightbox();
         else if (e.key === 'ArrowLeft') cambiarFotoLightbox(-1);
         else if (e.key === 'ArrowRight') cambiarFotoLightbox(1);
+      } else if (cotActivo) {
+        if (e.key === 'Escape') cerrarModalCotizacion();
       } else if (modalActivo) {
         if (e.key === 'Escape') cerrarModal();
         else if (e.key === 'ArrowLeft') cambiarFotoModal(-1);
@@ -1987,9 +2842,13 @@
     // Inicializar
     document.getElementById('footer-wa-cita').href =
       `https://wa.me/${CONFIG.telefonoWhatsApp}?text=${encodeURIComponent('Hola, me gustaría agendar una cita en Chía, Cundinamarca para ver y probar algunos equipos del catálogo.')}`;
+    document.getElementById('btn-wa-flotante').href =
+      `https://wa.me/${CONFIG.telefonoWhatsApp}?text=${encodeURIComponent('Hola, estoy viendo el Catálogo de Radios y quisiera hacer una consulta.')}`;
     poblarSelects();
     renderizarCombos();
+    actualizarBarraCotizacion();
     aplicarFiltros();
+    verificarHashEquipo();
   </script>
 </body>
 </html>
