@@ -123,6 +123,7 @@ const PRODUCTOS = [
     id: 11,
     nombre: "Interfaz Protectora de Amplificador Ameritron ARB-704",
     precio: "$240.000",
+    vendido: true,
     descripcion: "Interfaz electrónica de aislamiento / buffer de conmutación (Amp-to-Transceiver Interface) marca Ameritron (Starkville, MS, EE. UU.), modelo ARB-704. Protege el circuito PTT de transceptores modernos contra altos voltajes, corrientes o polaridades negativas provenientes de amplificadores lineales.\n\n• Manejo de salida de estado sólido: hasta 200 V y 300 mA sin relés mecánicos ni desgaste.\n• Compatible con operación rápida QSK (full break-in) en CW.\n• Corriente de disparo ultrabaja (<1 mA), completamente segura para radios modernos Icom, Yaesu, Kenwood, Elecraft y otros.\n• Indicador LED frontal de transmisión (XMIT).\n• Conexiones traseras: conectores RCA para Amp, ALC y Radio, puerto Multi-Port (DIN para cables plug-and-play) y entrada Power 12V DC (rango 9–18V DC).",
     linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Ameritron+ARB-704+Interface",
     imagenes: [

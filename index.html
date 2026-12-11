@@ -474,7 +474,70 @@
     .tag-moderno { background: var(--azul-suave); color: var(--azul-mar); }
     .tag-clasico { background: var(--vintage-suave); color: var(--vintage-texto); }
     .tag-nuevo { background: var(--verde-suave); color: var(--verde-nuevo); }
+    .tag-vendido { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
     .tag-marca { background: #f1f5f9; color: var(--texto-muted); border: 1px solid #e2e8f0; }
+
+    /* Estilos de artículo VENDIDO */
+    .tarjeta.vendido {
+      opacity: 0.92;
+      border-color: #cbd5e1;
+      background: #fafbfc;
+    }
+
+    .tarjeta.vendido .tarjeta-media img {
+      filter: grayscale(48%);
+      opacity: 0.78;
+    }
+
+    .cinta-vendido {
+      position: absolute;
+      top: 0.7rem;
+      left: 0.7rem;
+      background: var(--acento-rojo);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 0.28rem 0.72rem;
+      border-radius: 6px;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);
+      z-index: 3;
+    }
+
+    .precio-vendido {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .precio-tachado {
+      text-decoration: line-through;
+      color: #64748b;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .sello-vendido-texto {
+      background: var(--acento-rojo);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 0.16rem 0.52rem;
+      border-radius: 5px;
+      text-transform: uppercase;
+    }
+
+    .btn-vendido {
+      background: #e2e8f0;
+      color: #64748b;
+      border-color: #cbd5e1;
+      flex: 1;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
 
     .tarjeta h2 {
       font-size: 1.04rem;
@@ -1441,14 +1504,17 @@
     }
 
     function renderizarEtiquetasHtml(prod) {
+      const vendidoTag = prod.vendido
+        ? '<span class="tag tag-vendido">🔴 Vendido</span>'
+        : '';
       const epocaTag = prod.epoca === 'clasico'
         ? '<span class="tag tag-clasico">📻 Clásico</span>'
         : '<span class="tag tag-moderno">✨ Moderno</span>';
-      const nuevoTag = prod.esNuevo
+      const nuevoTag = prod.esNuevo && !prod.vendido
         ? '<span class="tag tag-nuevo">🆕 Nuevo</span>'
         : '';
       const marcaTag = `<span class="tag tag-marca">${prod.marca}</span>`;
-      return `${epocaTag}${nuevoTag}${marcaTag}`;
+      return `${vendidoTag}${epocaTag}${nuevoTag}${marcaTag}`;
     }
 
     function aplicarFiltros() {
@@ -1541,13 +1607,24 @@
 
       lista.forEach(prod => {
         const card = document.createElement('article');
-        card.className = 'tarjeta';
+        const esVendido = Boolean(prod.vendido);
+        card.className = 'tarjeta' + (esVendido ? ' vendido' : '');
         const numFotos = prod.imagenes.length;
         const badgeFotosHtml = numFotos > 1
           ? `<span class="badge-fotos">📷 ${numFotos} fotos</span>`
           : '';
+        const cintaVendidoHtml = esVendido
+          ? '<span class="cinta-vendido">VENDIDO</span>'
+          : '';
+        const precioHtml = esVendido
+          ? `<div class="precio precio-vendido"><span class="precio-tachado">${prod.precio}</span><span class="sello-vendido-texto">Vendido</span></div>`
+          : `<div class="precio">${prod.precio}</div>`;
+        const accionDerechaHtml = esVendido
+          ? `<span class="btn btn-vendido">Vendido</span>`
+          : `<a href="${crearLinkWhatsApp(prod)}" target="_blank" class="btn btn-whatsapp">WhatsApp</a>`;
         card.innerHTML = `
           <div class="tarjeta-media" onclick="abrirModal(${prod.id})">
+            ${cintaVendidoHtml}
             <img src="${prod.imagenes[0]}" alt="${prod.nombre}" loading="lazy">
             ${badgeFotosHtml}
             <button class="btn-zoom-rapido" onclick="event.stopPropagation(); abrirLightboxDirecto(${prod.id}, 0)" title="Ver foto en pantalla completa">🔍 Ampliar</button>
@@ -1555,11 +1632,11 @@
           <div class="tarjeta-cuerpo">
             <div class="etiquetas">${renderizarEtiquetasHtml(prod)}</div>
             <h2 onclick="abrirModal(${prod.id})">${prod.nombre}</h2>
-            <div class="precio">${prod.precio}</div>
+            ${precioHtml}
             <p class="descripcion-corta">${prod.descripcion}</p>
             <div class="acciones">
               <button class="btn btn-detalles" onclick="abrirModal(${prod.id})">Detalles y fotos</button>
-              <a href="${crearLinkWhatsApp(prod)}" target="_blank" class="btn btn-whatsapp">WhatsApp</a>
+              ${accionDerechaHtml}
             </div>
           </div>
         `;
@@ -1713,11 +1790,18 @@
 
       document.getElementById('modal-etiquetas').innerHTML = renderizarEtiquetasHtml(prod);
       document.getElementById('modal-titulo').textContent = prod.nombre;
-      document.getElementById('modal-precio').textContent = prod.precio;
+      const modalPrecioEl = document.getElementById('modal-precio');
+      if (prod.vendido) {
+        modalPrecioEl.innerHTML = `<span class="precio-tachado">${prod.precio}</span> <span class="sello-vendido-texto">Vendido</span>`;
+      } else {
+        modalPrecioEl.textContent = prod.precio;
+      }
       document.getElementById('modal-desc').textContent = prod.descripcion;
 
       const notaEl = document.getElementById('modal-nota-venta');
-      if (prod.esNuevo) {
+      if (prod.vendido) {
+        notaEl.textContent = '🔴 Este artículo ya fue vendido. Si buscas un equipo igual o similar, escríbenos por WhatsApp para revisar disponibilidad.';
+      } else if (prod.esNuevo) {
         notaEl.textContent = '📍 Ubicado en Chía, Cundinamarca. Artículo nuevo; se puede ver personalmente con cita previa. Envío nacional asegurado a cargo del comprador.';
       } else {
         notaEl.textContent = '📍 Ubicado en Chía, Cundinamarca. Artículo usado sin probar (precio acorde a esta condición); se puede ver y probar con cita previa. Envío nacional asegurado a cargo del comprador.';
@@ -1731,7 +1815,15 @@
         linkEl.style.display = 'none';
       }
 
-      document.getElementById('modal-wa').href = crearLinkWhatsApp(prod);
+      const modalWaEl = document.getElementById('modal-wa');
+      if (prod.vendido) {
+        const msgSimilar = `Hola, vi que el equipo *${prod.nombre}* aparece como vendido. ¿Tienes otro igual o similar disponible?`;
+        modalWaEl.href = `https://wa.me/${CONFIG.telefonoWhatsApp}?text=${encodeURIComponent(msgSimilar)}`;
+        modalWaEl.textContent = 'Consultar por equipos similares por WhatsApp';
+      } else {
+        modalWaEl.href = crearLinkWhatsApp(prod);
+        modalWaEl.textContent = 'Consultar / Pedir por WhatsApp';
+      }
 
       actualizarVistaModal();
       document.getElementById('modal-detalle').classList.add('activo');
