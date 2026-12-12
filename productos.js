@@ -564,5 +564,16 @@ const PRODUCTOS = [
     imagenes: [
       "fotos/51-amplificador-ldmos-600w-mrf300/01-pallet-ldmos-cobre.jpg"
     ]
+  },
+  {
+    id: 52,
+    nombre: "Tierra Artificial RF MFJ-931 (Artificial Ground, 1.8 – 30 MHz / 300W — USA)",
+    precio: "$340.000",
+    descripcion: "Sintonizador de tierra artificial RF (Artificial RF Ground) marca MFJ Enterprises, Inc. (Starkville, MS, EE. UU.), modelo MFJ-931. Accesorio esencial para estaciones de radioafición ubicadas en apartamentos, pisos altos o sitios donde no es posible llevar una bajada corta a tierra física.\n\n• Función principal: sintoniza un cable de contrapeso (counterpoise) o elimina la reactancia de cables largos de tierra para colocar una tierra RF de baja impedancia directamente en tu transceptor o acoplador, eliminando \"RF en el shack\", quemaduras de RF en el micrófono, retornos de audio e interferencias (RFI/TVI).\n• Cobertura de frecuencia: 1.8 MHz a 30 MHz (todas las bandas HF de 160m a 10m).\n• Manejo de potencia: hasta 300 W RF.\n• Controles frontales: medidor analógico de corriente RF de tierra (RF Ground Current), control de sensibilidad (Sensitivity MIN–MAX), selector de inductancia de 12 posiciones (A–L) y capacitor variable de ajuste fino (Capacitance 1–5).\n• Conexiones traseras: bornera con tuerca mariposa para el chasis del transmisor/acoplador y borne rojo para el cable de contrapeso o tierra.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=MFJ-931+Artificial+Ground",
+    imagenes: [
+      "fotos/52-mfj-931-artificial-ground/01-frente.jpg",
+      "fotos/52-mfj-931-artificial-ground/02-trasera.jpg"
+    ]
   }
 ];
