@@ -665,6 +665,264 @@
     }
     .btn-whatsapp:hover { background: var(--acento-naranja); border-color: var(--acento-naranja); }
 
+    .btn-ofertar {
+      background: #16a34a;
+      color: var(--bg-blanco);
+      border-color: #16a34a;
+      flex: 1;
+      gap: 0.35rem;
+    }
+    .btn-ofertar:hover {
+      background: #15803d;
+      border-color: #15803d;
+      transform: translateY(-1px);
+    }
+    .btn-ofertar svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Modal interactivo de Oferta por WhatsApp */
+    #modal-oferta {
+      z-index: 70;
+    }
+    .modal-oferta-contenido {
+      max-width: 500px;
+      padding: 1.35rem;
+    }
+    .oferta-header-prod {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: var(--gris-suave);
+      border: 1px solid var(--gris-borde);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+      margin-bottom: 1rem;
+      padding-right: 0.75rem;
+    }
+    .oferta-header-prod img {
+      width: 64px;
+      height: 54px;
+      object-fit: contain;
+      background: #ffffff;
+      border: 1px solid var(--gris-borde);
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+    .oferta-header-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .oferta-header-nombre {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--azul-mar);
+      line-height: 1.28;
+      margin-bottom: 0.2rem;
+    }
+    .oferta-header-precio {
+      font-size: 0.82rem;
+      color: var(--texto-muted);
+    }
+    .oferta-header-precio strong {
+      color: var(--acento-naranja);
+      font-size: 0.92rem;
+    }
+    .oferta-campo-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--azul-mar);
+      margin-bottom: 0.35rem;
+    }
+    .oferta-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 2px solid var(--azul-mar);
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 0.2rem 0.75rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .oferta-input-wrap:focus-within {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+    }
+    .oferta-input-prefijo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--texto-muted);
+      margin-right: 0.35rem;
+      user-select: none;
+    }
+    .oferta-input-monto {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--azul-mar);
+      padding: 0.4rem 0;
+      background: transparent;
+    }
+    .oferta-input-moneda {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--texto-muted);
+      background: var(--azul-suave);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      margin-left: 0.4rem;
+    }
+    .oferta-chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.42rem;
+      margin: 0.65rem 0 0.55rem;
+    }
+    .oferta-chip {
+      background: var(--gris-suave);
+      border: 1.5px solid var(--gris-borde);
+      border-radius: 8px;
+      padding: 0.42rem 0.25rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.08rem;
+    }
+    .oferta-chip:hover {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+    .oferta-chip.activo {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      box-shadow: 0 0 0 1px #16a34a;
+    }
+    .oferta-chip-pct {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--texto-muted);
+      text-transform: uppercase;
+    }
+    .oferta-chip.activo .oferta-chip-pct {
+      color: #15803d;
+    }
+    .oferta-chip-val {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--azul-mar);
+    }
+    .oferta-feedback {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.38rem 0.65rem;
+      border-radius: 7px;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .oferta-feedback.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .oferta-feedback.warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .oferta-feedback.low { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+    .oferta-entrega-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+      margin-bottom: 0.8rem;
+    }
+    .oferta-entrega-btn {
+      border: 1.5px solid var(--gris-borde);
+      background: #ffffff;
+      color: var(--azul-secundario);
+      border-radius: 8px;
+      padding: 0.48rem 0.55rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .oferta-entrega-btn:hover {
+      border-color: var(--azul-mar);
+      background: var(--azul-suave);
+    }
+    .oferta-entrega-btn.activo {
+      border-color: var(--azul-mar);
+      background: var(--azul-mar);
+      color: #ffffff;
+    }
+    .oferta-nota-input {
+      width: 100%;
+      border: 1.5px solid var(--gris-borde);
+      border-radius: 8px;
+      padding: 0.55rem 0.72rem;
+      font-size: 0.85rem;
+      color: var(--azul-mar);
+      margin-bottom: 0.85rem;
+      outline: none;
+    }
+    .oferta-nota-input:focus {
+      border-color: var(--azul-mar);
+    }
+    .oferta-preview-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 9px;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .oferta-preview-lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #15803d;
+      margin-bottom: 0.25rem;
+    }
+    .oferta-preview-txt {
+      font-size: 0.8rem;
+      color: #1e293b;
+      white-space: pre-line;
+      line-height: 1.4;
+    }
+    .btn-enviar-oferta-wa {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border-radius: 10px;
+      border: none;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-enviar-oferta-wa:hover {
+      background: #15803d;
+      transform: translateY(-1px);
+    }
+    .btn-enviar-oferta-wa svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+    @media (max-width: 560px) {
+      .oferta-chips { grid-template-columns: repeat(2, 1fr); }
+    }
+
     .btn-cotizar-card {
       width: 100%;
       margin-top: 0.45rem;
@@ -1679,13 +1937,62 @@
           <p class="modal-desc" id="modal-desc"></p>
           <div class="modal-nota-venta" id="modal-nota-venta"></div>
           <a id="modal-link" href="#" target="_blank" class="link-ref">Ver referencia en eBay / Fabricante ↗</a>
-          <a id="modal-wa" href="#" target="_blank" class="btn btn-whatsapp">Consultar / Pedir por WhatsApp</a>
+          <button type="button" id="modal-btn-oferta" class="btn btn-ofertar" style="width:100%; padding:0.78rem; font-size:0.95rem;" onclick="abrirOfertaDesdeModal()">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.84 3 3 8.83 3 16.02c0 2.3.6 4.54 1.75 6.51L3 29l6.65-1.74a12.97 12.97 0 0 0 6.39 1.66h.01c7.19 0 13.03-5.83 13.03-13.02C29.08 8.83 23.23 3 16.04 3zm7.58 18.42c-.32.9-1.87 1.73-2.59 1.84-.66.1-1.5.14-2.42-.15-.56-.18-1.27-.42-2.18-.81-3.84-1.66-6.35-5.54-6.54-5.79-.19-.25-1.56-2.07-1.56-3.95 0-1.88.99-2.81 1.34-3.19.35-.38.76-.48 1.02-.48.25 0 .51.01.73.02.23.01.55-.09.86.66.32.76 1.08 2.64 1.18 2.83.09.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.4-.17.78.22.38.99 1.63 2.12 2.64 1.46 1.3 2.69 1.7 3.07 1.89.38.19.6.16.82-.1.22-.25.95-1.11 1.2-1.49.25-.38.51-.32.86-.19.35.13 2.23 1.05 2.61 1.24.38.19.64.29.73.45.1.16.1.92-.22 1.82z"/></svg>
+            Hacer una oferta por WhatsApp
+          </button>
+          <a id="modal-wa" href="#" target="_blank" class="btn btn-whatsapp" style="display:none;">Consultar por equipos similares por WhatsApp</a>
           <div class="modal-acciones-sec">
             <button type="button" class="btn btn-sec-modal" id="modal-btn-cotizar" onclick="toggleCotizarDesdeModal()">+ Agregar a cotización</button>
             <button type="button" class="btn btn-sec-modal" id="modal-btn-compartir" onclick="compartirEquipoActual()">🔗 Compartir enlace</button>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal interactivo: Hacer oferta por WhatsApp -->
+  <div class="modal" id="modal-oferta" role="dialog" aria-modal="true" aria-label="Hacer una oferta">
+    <div class="modal-contenido modal-oferta-contenido">
+      <button class="cerrar-modal" onclick="cerrarModalOferta()" aria-label="Cerrar">✕</button>
+      <h2 class="modal-cot-titulo">💬 Hacer oferta por WhatsApp</h2>
+      <p class="modal-cot-sub">Elige un monto sugerido o escribe tu oferta y envíala directo por WhatsApp.</p>
+
+      <div class="oferta-header-prod">
+        <img id="oferta-prod-img" src="" alt="">
+        <div class="oferta-header-info">
+          <div class="oferta-header-nombre" id="oferta-prod-nombre"></div>
+          <div class="oferta-header-precio">Precio publicado: <strong id="oferta-prod-precio"></strong></div>
+        </div>
+      </div>
+
+      <label class="oferta-campo-label" for="oferta-monto-input">Tu oferta:</label>
+      <div class="oferta-input-wrap">
+        <span class="oferta-input-prefijo" id="oferta-prefijo">$</span>
+        <input type="text" id="oferta-monto-input" class="oferta-input-monto" inputmode="numeric" autocomplete="off" placeholder="0">
+        <span class="oferta-input-moneda" id="oferta-moneda-badge">COP</span>
+      </div>
+
+      <div class="oferta-chips" id="oferta-chips"></div>
+      <div class="oferta-feedback ok" id="oferta-feedback"></div>
+
+      <label class="oferta-campo-label">¿Cómo prefieres recibirlo?</label>
+      <div class="oferta-entrega-row" id="oferta-entrega-row">
+        <button type="button" class="oferta-entrega-btn activo" data-entrega="cita" onclick="seleccionarEntregaOferta('cita')">📍 Ver y probar en Chía</button>
+        <button type="button" class="oferta-entrega-btn" data-entrega="envio" onclick="seleccionarEntregaOferta('envio')">📦 Envío nacional asegurado</button>
+      </div>
+
+      <input type="text" id="oferta-nota-input" class="oferta-nota-input" maxlength="160" placeholder="Nota opcional (ej: pago inmediato, recogería esta semana...)">
+
+      <div class="oferta-preview-box">
+        <div class="oferta-preview-lbl">Vista previa del mensaje de WhatsApp</div>
+        <div class="oferta-preview-txt" id="oferta-preview-txt"></div>
+      </div>
+
+      <button type="button" class="btn-enviar-oferta-wa" onclick="enviarOfertaWhatsApp()">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.84 3 3 8.83 3 16.02c0 2.3.6 4.54 1.75 6.51L3 29l6.65-1.74a12.97 12.97 0 0 0 6.39 1.66h.01c7.19 0 13.03-5.83 13.03-13.02C29.08 8.83 23.23 3 16.04 3zm7.58 18.42c-.32.9-1.87 1.73-2.59 1.84-.66.1-1.5.14-2.42-.15-.56-.18-1.27-.42-2.18-.81-3.84-1.66-6.35-5.54-6.54-5.79-.19-.25-1.56-2.07-1.56-3.95 0-1.88.99-2.81 1.34-3.19.35-.38.76-.48 1.02-.48.25 0 .51.01.73.02.23.01.55-.09.86.66.32.76 1.08 2.64 1.18 2.83.09.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.4-.17.78.22.38.99 1.63 2.12 2.64 1.46 1.3 2.69 1.7 3.07 1.89.38.19.6.16.82-.1.22-.25.95-1.11 1.2-1.49.25-.38.51-.32.86-.19.35.13 2.23 1.05 2.61 1.24.38.19.64.29.73.45.1.16.1.92-.22 1.82z"/></svg>
+        Enviar oferta por WhatsApp
+      </button>
     </div>
   </div>
 
@@ -1809,6 +2116,7 @@
     function actualizarBodyOverflow() {
       const algunoAbierto =
         document.getElementById('modal-detalle').classList.contains('activo') ||
+        document.getElementById('modal-oferta').classList.contains('activo') ||
         document.getElementById('modal-cotizacion').classList.contains('activo') ||
         document.getElementById('lightbox').classList.contains('activo');
       document.body.style.overflow = algunoAbierto ? 'hidden' : '';
@@ -2118,6 +2426,221 @@
       if (e.target.id === 'modal-cotizacion') cerrarModalCotizacion();
     });
 
+    // ---- Modal interactivo de Oferta por WhatsApp ----
+    const WA_ICON_SVG = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.84 3 3 8.83 3 16.02c0 2.3.6 4.54 1.75 6.51L3 29l6.65-1.74a12.97 12.97 0 0 0 6.39 1.66h.01c7.19 0 13.03-5.83 13.03-13.02C29.08 8.83 23.23 3 16.04 3zm7.58 18.42c-.32.9-1.87 1.73-2.59 1.84-.66.1-1.5.14-2.42-.15-.56-.18-1.27-.42-2.18-.81-3.84-1.66-6.35-5.54-6.54-5.79-.19-.25-1.56-2.07-1.56-3.95 0-1.88.99-2.81 1.34-3.19.35-.38.76-.48 1.02-.48.25 0 .51.01.73.02.23.01.55-.09.86.66.32.76 1.08 2.64 1.18 2.83.09.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.4-.17.78.22.38.99 1.63 2.12 2.64 1.46 1.3 2.69 1.7 3.07 1.89.38.19.6.16.82-.1.22-.25.95-1.11 1.2-1.49.25-.38.51-.32.86-.19.35.13 2.23 1.05 2.61 1.24.38.19.64.29.73.45.1.16.1.92-.22 1.82z"/></svg>';
+
+    let productoActualOferta = null;
+    let entregaOferta = 'cita'; // 'cita' | 'envio'
+
+    function redondearOferta(valor, esUSD) {
+      if (esUSD) {
+        if (valor >= 100) return Math.max(1, Math.round(valor / 5) * 5);
+        return Math.max(1, Math.round(valor));
+      }
+      if (valor >= 500000) return Math.max(10000, Math.round(valor / 10000) * 10000);
+      if (valor >= 100000) return Math.max(5000, Math.round(valor / 5000) * 5000);
+      return Math.max(1000, Math.round(valor / 1000) * 1000);
+    }
+
+    function formatearNumeroInput(num, esUSD) {
+      if (!num || num <= 0) return '';
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, esUSD ? ',' : '.');
+    }
+
+    function obtenerPrecioBaseOferta(prod) {
+      if (estado.moneda === 'USD') {
+        return Math.max(1, Math.round(prod.precioNum / TASA_USD));
+      }
+      return prod.precioNum;
+    }
+
+    function construirMensajeOferta() {
+      if (!productoActualOferta) return '';
+      const esUSD = estado.moneda === 'USD';
+      const inputEl = document.getElementById('oferta-monto-input');
+      const monto = parsePrecio(inputEl.value);
+      const nota = (document.getElementById('oferta-nota-input').value || '').trim();
+      const entregaTxt = entregaOferta === 'envio'
+        ? 'Envío nacional asegurado'
+        : 'Ver y probar con cita previa en Chía';
+
+      let montoTxt = '(a convenir)';
+      if (monto > 0) {
+        if (esUSD) {
+          const copEq = Math.round(monto * TASA_USD);
+          montoTxt = `US$ ${formatearNumeroInput(monto, true)} USD (≈ ${formatoCOP(copEq)} COP)`;
+        } else {
+          montoTxt = `${formatoCOP(monto)} COP`;
+        }
+      }
+
+      const precioPubTxt = esUSD
+        ? `${formatoUSD(productoActualOferta.precioNum)} (${productoActualOferta.precio} COP)`
+        : `${productoActualOferta.precio} COP`;
+
+      let msg = `Hola, quiero hacer una oferta por el equipo #${productoActualOferta.id}: *${productoActualOferta.nombre}*\n`;
+      msg += `• Precio publicado: ${precioPubTxt}\n`;
+      msg += `• *Mi oferta:* ${montoTxt}\n`;
+      msg += `• Entrega: ${entregaTxt}`;
+      if (nota) {
+        msg += `\n• Nota: ${nota}`;
+      }
+      msg += `\n\n¿Está disponible y podemos cerrar negocio?`;
+      return msg;
+    }
+
+    function actualizarVistaOferta() {
+      if (!productoActualOferta) return;
+      const esUSD = estado.moneda === 'USD';
+      const base = obtenerPrecioBaseOferta(productoActualOferta);
+      const inputEl = document.getElementById('oferta-monto-input');
+      const monto = parsePrecio(inputEl.value);
+      const fbEl = document.getElementById('oferta-feedback');
+
+      // Resaltar chip activo si coincide
+      document.querySelectorAll('#oferta-chips .oferta-chip').forEach(btn => {
+        btn.classList.toggle('activo', parseInt(btn.dataset.valor, 10) === monto);
+      });
+
+      if (!monto || monto <= 0) {
+        fbEl.className = 'oferta-feedback warn';
+        fbEl.innerHTML = '<span>Escribe el valor de tu oferta para continuar</span><span></span>';
+      } else if (monto >= base) {
+        fbEl.className = 'oferta-feedback ok';
+        const txt = monto === base ? '✓ Oferta al precio publicado' : '✓ Oferta por encima del precio publicado';
+        fbEl.innerHTML = `<span>${txt}</span><span>100%</span>`;
+      } else {
+        const pctDesc = Math.round(((base - monto) / base) * 100);
+        const ahorro = base - monto;
+        const ahorroTxt = esUSD ? `US$ ${formatearNumeroInput(ahorro, true)}` : formatoCOP(ahorro);
+        if (pctDesc <= 15) {
+          fbEl.className = 'oferta-feedback ok';
+          fbEl.innerHTML = `<span>−${pctDesc}% (${ahorroTxt} menos) · Oferta muy competitiva</span><span></span>`;
+        } else if (pctDesc <= 30) {
+          fbEl.className = 'oferta-feedback warn';
+          fbEl.innerHTML = `<span>−${pctDesc}% (${ahorroTxt} menos) respecto al publicado</span><span></span>`;
+        } else {
+          fbEl.className = 'oferta-feedback low';
+          fbEl.innerHTML = `<span>−${pctDesc}% (${ahorroTxt} menos) · Sujeta a aprobación</span><span></span>`;
+        }
+      }
+
+      document.getElementById('oferta-preview-txt').textContent = construirMensajeOferta();
+    }
+
+    function seleccionarChipOferta(valor) {
+      const esUSD = estado.moneda === 'USD';
+      const inputEl = document.getElementById('oferta-monto-input');
+      inputEl.value = formatearNumeroInput(valor, esUSD);
+      actualizarVistaOferta();
+    }
+
+    function seleccionarEntregaOferta(tipo) {
+      entregaOferta = tipo;
+      document.querySelectorAll('#oferta-entrega-row .oferta-entrega-btn').forEach(btn => {
+        btn.classList.toggle('activo', btn.dataset.entrega === tipo);
+      });
+      actualizarVistaOferta();
+    }
+
+    function abrirModalOferta(id) {
+      const prod = ITEMS.find(p => p.id === id);
+      if (!prod || prod.vendido) return;
+      productoActualOferta = prod;
+      entregaOferta = 'cita';
+
+      const esUSD = estado.moneda === 'USD';
+      const base = obtenerPrecioBaseOferta(prod);
+
+      document.getElementById('oferta-prod-img').src = prod.imagenes[0];
+      document.getElementById('oferta-prod-img').alt = prod.nombre;
+      document.getElementById('oferta-prod-nombre').textContent = `#${prod.id} · ${prod.nombre}`;
+      document.getElementById('oferta-prod-precio').textContent = formatoPrecioTexto(prod.precioNum, prod.precio);
+      document.getElementById('oferta-prefijo').textContent = esUSD ? 'US$' : '$';
+      document.getElementById('oferta-moneda-badge').textContent = esUSD ? 'USD' : 'COP';
+      document.getElementById('oferta-nota-input').value = '';
+
+      // Generar 4 chips rápidos (Precio publicado, -5%, -10%, -15%)
+      const opciones = [
+        { lbl: 'Precio pub.', val: base },
+        { lbl: '−5%', val: redondearOferta(base * 0.95, esUSD) },
+        { lbl: '−10%', val: redondearOferta(base * 0.90, esUSD) },
+        { lbl: '−15%', val: redondearOferta(base * 0.85, esUSD) }
+      ];
+      const chipsCont = document.getElementById('oferta-chips');
+      chipsCont.innerHTML = opciones.map(op => {
+        const valTxt = esUSD ? `US$ ${formatearNumeroInput(op.val, true)}` : formatoCOP(op.val);
+        return `
+          <button type="button" class="oferta-chip" data-valor="${op.val}" onclick="seleccionarChipOferta(${op.val})">
+            <span class="oferta-chip-pct">${op.lbl}</span>
+            <span class="oferta-chip-val">${valTxt}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('#oferta-entrega-row .oferta-entrega-btn').forEach(btn => {
+        btn.classList.toggle('activo', btn.dataset.entrega === 'cita');
+      });
+
+      // Prellenar con -10% como punto de partida interactivo (o precio base si es muy bajo)
+      const sugeridoInicial = opciones[2].val < base ? opciones[2].val : base;
+      const inputEl = document.getElementById('oferta-monto-input');
+      inputEl.value = formatearNumeroInput(sugeridoInicial, esUSD);
+
+      actualizarVistaOferta();
+      document.getElementById('modal-oferta').classList.add('activo');
+      actualizarBodyOverflow();
+      setTimeout(() => {
+        inputEl.focus();
+        inputEl.select();
+      }, 60);
+    }
+
+    function abrirOfertaDesdeModal() {
+      if (!productoActualModal || productoActualModal.vendido) return;
+      abrirModalOferta(productoActualModal.id);
+    }
+
+    function cerrarModalOferta() {
+      document.getElementById('modal-oferta').classList.remove('activo');
+      actualizarBodyOverflow();
+    }
+
+    function enviarOfertaWhatsApp() {
+      if (!productoActualOferta) return;
+      const inputEl = document.getElementById('oferta-monto-input');
+      const monto = parsePrecio(inputEl.value);
+      if (!monto || monto <= 0) {
+        mostrarToast('Ingresa un valor válido para tu oferta');
+        inputEl.focus();
+        return;
+      }
+      const msg = construirMensajeOferta();
+      const url = `https://wa.me/${CONFIG.telefonoWhatsApp}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener');
+      mostrarToast('✓ Abriendo WhatsApp con tu oferta');
+    }
+
+    document.getElementById('modal-oferta').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-oferta') cerrarModalOferta();
+    });
+
+    document.getElementById('oferta-monto-input').addEventListener('input', (e) => {
+      const esUSD = estado.moneda === 'USD';
+      const limpio = parsePrecio(e.target.value);
+      e.target.value = formatearNumeroInput(limpio, esUSD);
+      actualizarVistaOferta();
+    });
+
+    document.getElementById('oferta-monto-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        enviarOfertaWhatsApp();
+      }
+    });
+
+    document.getElementById('oferta-nota-input').addEventListener('input', actualizarVistaOferta);
+
     // Poblar selects dinámicamente con conteos
     function poblarSelects() {
       const marcasMap = new Map();
@@ -2352,7 +2875,7 @@
           : `<div class="precio">${precioMostrado}</div>`;
         const accionDerechaHtml = esVendido
           ? `<span class="btn btn-vendido">Vendido</span>`
-          : `<a href="${crearLinkWhatsApp(prod)}" target="_blank" class="btn btn-whatsapp">WhatsApp</a>`;
+          : `<button type="button" class="btn btn-ofertar" onclick="abrirModalOferta(${prod.id})">${WA_ICON_SVG} Hacer oferta</button>`;
         const btnCotizarHtml = esVendido
           ? ''
           : `<button type="button" class="btn-cotizar-card ${enCot ? 'agregado' : ''}" onclick="toggleCotizar(${prod.id})">${enCot ? '✓ En tu cotización (quitar)' : '+ Agregar a mi cotización'}</button>`;
@@ -2416,6 +2939,9 @@
       actualizarBarraCotizacion();
       if (document.getElementById('modal-cotizacion').classList.contains('activo')) {
         renderizarModalCotizacion();
+      }
+      if (document.getElementById('modal-oferta').classList.contains('activo') && productoActualOferta) {
+        abrirModalOferta(productoActualOferta.id);
       }
       if (document.getElementById('modal-detalle').classList.contains('activo') && productoActualModal) {
         actualizarPrecioModal(productoActualModal);
@@ -2652,14 +3178,17 @@
         linkEl.style.display = 'none';
       }
 
+      const modalOfertaBtn = document.getElementById('modal-btn-oferta');
       const modalWaEl = document.getElementById('modal-wa');
       if (prod.vendido) {
         const msgSimilar = `Hola, vi que el equipo *${prod.nombre}* aparece como vendido. ¿Tienes otro igual o similar disponible?`;
+        modalOfertaBtn.style.display = 'none';
+        modalWaEl.style.display = 'inline-flex';
         modalWaEl.href = `https://wa.me/${CONFIG.telefonoWhatsApp}?text=${encodeURIComponent(msgSimilar)}`;
         modalWaEl.textContent = 'Consultar por equipos similares por WhatsApp';
       } else {
-        modalWaEl.href = crearLinkWhatsApp(prod);
-        modalWaEl.textContent = 'Consultar / Pedir por WhatsApp';
+        modalOfertaBtn.style.display = 'inline-flex';
+        modalWaEl.style.display = 'none';
       }
 
       actualizarBotonCotizarModal();
@@ -2814,12 +3343,15 @@
     // Atajos de teclado (Esc, flechas izquierda/derecha)
     document.addEventListener('keydown', (e) => {
       const lbActivo = document.getElementById('lightbox').classList.contains('activo');
+      const ofertaActivo = document.getElementById('modal-oferta').classList.contains('activo');
       const cotActivo = document.getElementById('modal-cotizacion').classList.contains('activo');
       const modalActivo = document.getElementById('modal-detalle').classList.contains('activo');
       if (lbActivo) {
         if (e.key === 'Escape') cerrarLightbox();
         else if (e.key === 'ArrowLeft') cambiarFotoLightbox(-1);
         else if (e.key === 'ArrowRight') cambiarFotoLightbox(1);
+      } else if (ofertaActivo) {
+        if (e.key === 'Escape') cerrarModalOferta();
       } else if (cotActivo) {
         if (e.key === 'Escape') cerrarModalCotizacion();
       } else if (modalActivo) {
