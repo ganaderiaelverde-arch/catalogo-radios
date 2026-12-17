@@ -575,5 +575,17 @@ const PRODUCTOS = [
       "fotos/52-mfj-931-artificial-ground/01-frente.jpg",
       "fotos/52-mfj-931-artificial-ground/02-trasera.jpg"
     ]
+  },
+  {
+    id: 53,
+    nombre: "Antena de Hilo HF Multibanda / Dipolo Plegado con Balun, Separadores y Bobina de Carga",
+    precio: "$220.000",
+    marca: "HF / Comercial",
+    descripcion: "Antena de hilo completa para bandas HF en configuración de dipolo plegado / banda ancha (estilo T2FD / dipolo cargado multibanda), construida con herrajes y componentes de grado radioafición para estación fija o portátil de campo.\n\n• Configuración de conductores paralelos: cable gris aislado de radioafición con múltiples separadores cilíndricos rígidos (spreaders) y terminaciones entorchadas limpias que mantienen uniforme la separación e impedancia.\n• Bloque central / balun moldeado: carcasa gris claro sellada resistente a la intemperie con ojal superior de sujeción y pernos laterales en acero inoxidable para los brazos de la antena.\n• Bobina de carga / trampa RF: devanada uniformemente en alambre de cobre esmaltado rojo sobre cilindro aislante gris con terminales metálicos atornillados.\n• Aisladores cerámicos: incluye aisladores de extremo en porcelana blanca acanalada de alta tensión RF.\n• Nota: se entrega enrollada tal como aparece en las fotos, sin probar (se puede revisar y medir personalmente con cita previa en Chía).",
+    linkReferencia: "",
+    imagenes: [
+      "fotos/53-antena-hf-dipolo-plegado/01-antena-bobina-balun.jpg",
+      "fotos/53-antena-hf-dipolo-plegado/02-antena-enrollada.jpg"
+    ]
   }
 ];
