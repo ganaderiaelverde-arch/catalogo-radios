@@ -525,7 +525,7 @@ const PRODUCTOS = [
   {
     id: 48,
     nombre: "Balun 4:1 de Alta Potencia Jetstream JTBAL41B (1500W HF — Made in USA)",
-    precio: "$20.000",
+    precio: "$200.000",
     descripcion: "Balun transformador 4:1 de alta potencia para antenas de hilo HF marca Jetstream (fabricado en EE. UU.), modelo JTBAL41B. Impecable, ideal para construir o alimentar dipolos fuera de centro (OCF / Windom), dipolos plegados y antenas multibanda.\n\n• Relación de transformación: 4:1 (acopla 200 ohmios a coaxial de 50 ohmios, o 300 a 75 ohmios).\n• Potencia máxima soportada: hasta 1.500 W (1.5 kW).\n• Cobertura de frecuencia: bandas HF de 3.5 a 30 MHz (80m a 10m).\n• Carcasa sellada resistente a la intemperie con orejas de sujeción superior, bornes de bronce con terminales para los brazos de antena y conector coaxial inferior SO-239.",
     linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Jetstream+JTBAL41B+4:1+Balun",
     imagenes: [
