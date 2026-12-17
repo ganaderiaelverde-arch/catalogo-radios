@@ -777,63 +777,9 @@
       border-radius: 6px;
       margin-left: 0.4rem;
     }
-    .oferta-chips {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.42rem;
-      margin: 0.65rem 0 0.55rem;
-    }
-    .oferta-chip {
-      background: var(--gris-suave);
-      border: 1.5px solid var(--gris-borde);
-      border-radius: 8px;
-      padding: 0.42rem 0.25rem;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.14s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.08rem;
-    }
-    .oferta-chip:hover {
-      border-color: #16a34a;
-      background: #f0fdf4;
-    }
-    .oferta-chip.activo {
-      border-color: #16a34a;
-      background: #dcfce7;
-      color: #14532d;
-      box-shadow: 0 0 0 1px #16a34a;
-    }
-    .oferta-chip-pct {
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--texto-muted);
-      text-transform: uppercase;
-    }
-    .oferta-chip.activo .oferta-chip-pct {
-      color: #15803d;
-    }
-    .oferta-chip-val {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--azul-mar);
-    }
-    .oferta-feedback {
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.38rem 0.65rem;
-      border-radius: 7px;
+    .oferta-input-wrap {
       margin-bottom: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
     }
-    .oferta-feedback.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .oferta-feedback.warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .oferta-feedback.low { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
     .oferta-entrega-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -918,9 +864,6 @@
       width: 18px;
       height: 18px;
       fill: currentColor;
-    }
-    @media (max-width: 560px) {
-      .oferta-chips { grid-template-columns: repeat(2, 1fr); }
     }
 
     .btn-cotizar-card {
@@ -1956,7 +1899,7 @@
     <div class="modal-contenido modal-oferta-contenido">
       <button class="cerrar-modal" onclick="cerrarModalOferta()" aria-label="Cerrar">✕</button>
       <h2 class="modal-cot-titulo">💬 Hacer oferta por WhatsApp</h2>
-      <p class="modal-cot-sub">Elige un monto sugerido o escribe tu oferta y envíala directo por WhatsApp.</p>
+      <p class="modal-cot-sub">Escribe tu oferta y envíala directamente por WhatsApp.</p>
 
       <div class="oferta-header-prod">
         <img id="oferta-prod-img" src="" alt="">
@@ -1969,12 +1912,9 @@
       <label class="oferta-campo-label" for="oferta-monto-input">Tu oferta:</label>
       <div class="oferta-input-wrap">
         <span class="oferta-input-prefijo" id="oferta-prefijo">$</span>
-        <input type="text" id="oferta-monto-input" class="oferta-input-monto" inputmode="numeric" autocomplete="off" placeholder="0">
+        <input type="text" id="oferta-monto-input" class="oferta-input-monto" inputmode="numeric" autocomplete="off" placeholder="Escribe el valor">
         <span class="oferta-input-moneda" id="oferta-moneda-badge">COP</span>
       </div>
-
-      <div class="oferta-chips" id="oferta-chips"></div>
-      <div class="oferta-feedback ok" id="oferta-feedback"></div>
 
       <label class="oferta-campo-label">¿Cómo prefieres recibirlo?</label>
       <div class="oferta-entrega-row" id="oferta-entrega-row">
@@ -2432,26 +2372,9 @@
     let productoActualOferta = null;
     let entregaOferta = 'cita'; // 'cita' | 'envio'
 
-    function redondearOferta(valor, esUSD) {
-      if (esUSD) {
-        if (valor >= 100) return Math.max(1, Math.round(valor / 5) * 5);
-        return Math.max(1, Math.round(valor));
-      }
-      if (valor >= 500000) return Math.max(10000, Math.round(valor / 10000) * 10000);
-      if (valor >= 100000) return Math.max(5000, Math.round(valor / 5000) * 5000);
-      return Math.max(1000, Math.round(valor / 1000) * 1000);
-    }
-
     function formatearNumeroInput(num, esUSD) {
       if (!num || num <= 0) return '';
       return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, esUSD ? ',' : '.');
-    }
-
-    function obtenerPrecioBaseOferta(prod) {
-      if (estado.moneda === 'USD') {
-        return Math.max(1, Math.round(prod.precioNum / TASA_USD));
-      }
-      return prod.precioNum;
     }
 
     function construirMensajeOferta() {
@@ -2464,7 +2387,7 @@
         ? 'Envío nacional asegurado'
         : 'Ver y probar con cita previa en Chía';
 
-      let montoTxt = '(a convenir)';
+      let montoTxt = '(escribe tu oferta)';
       if (monto > 0) {
         if (esUSD) {
           const copEq = Math.round(monto * TASA_USD);
@@ -2491,48 +2414,7 @@
 
     function actualizarVistaOferta() {
       if (!productoActualOferta) return;
-      const esUSD = estado.moneda === 'USD';
-      const base = obtenerPrecioBaseOferta(productoActualOferta);
-      const inputEl = document.getElementById('oferta-monto-input');
-      const monto = parsePrecio(inputEl.value);
-      const fbEl = document.getElementById('oferta-feedback');
-
-      // Resaltar chip activo si coincide
-      document.querySelectorAll('#oferta-chips .oferta-chip').forEach(btn => {
-        btn.classList.toggle('activo', parseInt(btn.dataset.valor, 10) === monto);
-      });
-
-      if (!monto || monto <= 0) {
-        fbEl.className = 'oferta-feedback warn';
-        fbEl.innerHTML = '<span>Escribe el valor de tu oferta para continuar</span><span></span>';
-      } else if (monto >= base) {
-        fbEl.className = 'oferta-feedback ok';
-        const txt = monto === base ? '✓ Oferta al precio publicado' : '✓ Oferta por encima del precio publicado';
-        fbEl.innerHTML = `<span>${txt}</span><span>100%</span>`;
-      } else {
-        const pctDesc = Math.round(((base - monto) / base) * 100);
-        const ahorro = base - monto;
-        const ahorroTxt = esUSD ? `US$ ${formatearNumeroInput(ahorro, true)}` : formatoCOP(ahorro);
-        if (pctDesc <= 15) {
-          fbEl.className = 'oferta-feedback ok';
-          fbEl.innerHTML = `<span>−${pctDesc}% (${ahorroTxt} menos) · Oferta muy competitiva</span><span></span>`;
-        } else if (pctDesc <= 30) {
-          fbEl.className = 'oferta-feedback warn';
-          fbEl.innerHTML = `<span>−${pctDesc}% (${ahorroTxt} menos) respecto al publicado</span><span></span>`;
-        } else {
-          fbEl.className = 'oferta-feedback low';
-          fbEl.innerHTML = `<span>−${pctDesc}% (${ahorroTxt} menos) · Sujeta a aprobación</span><span></span>`;
-        }
-      }
-
       document.getElementById('oferta-preview-txt').textContent = construirMensajeOferta();
-    }
-
-    function seleccionarChipOferta(valor) {
-      const esUSD = estado.moneda === 'USD';
-      const inputEl = document.getElementById('oferta-monto-input');
-      inputEl.value = formatearNumeroInput(valor, esUSD);
-      actualizarVistaOferta();
     }
 
     function seleccionarEntregaOferta(tipo) {
@@ -2550,7 +2432,6 @@
       entregaOferta = 'cita';
 
       const esUSD = estado.moneda === 'USD';
-      const base = obtenerPrecioBaseOferta(prod);
 
       document.getElementById('oferta-prod-img').src = prod.imagenes[0];
       document.getElementById('oferta-prod-img').alt = prod.nombre;
@@ -2560,39 +2441,18 @@
       document.getElementById('oferta-moneda-badge').textContent = esUSD ? 'USD' : 'COP';
       document.getElementById('oferta-nota-input').value = '';
 
-      // Generar 4 chips rápidos (Precio publicado, -5%, -10%, -15%)
-      const opciones = [
-        { lbl: 'Precio pub.', val: base },
-        { lbl: '−5%', val: redondearOferta(base * 0.95, esUSD) },
-        { lbl: '−10%', val: redondearOferta(base * 0.90, esUSD) },
-        { lbl: '−15%', val: redondearOferta(base * 0.85, esUSD) }
-      ];
-      const chipsCont = document.getElementById('oferta-chips');
-      chipsCont.innerHTML = opciones.map(op => {
-        const valTxt = esUSD ? `US$ ${formatearNumeroInput(op.val, true)}` : formatoCOP(op.val);
-        return `
-          <button type="button" class="oferta-chip" data-valor="${op.val}" onclick="seleccionarChipOferta(${op.val})">
-            <span class="oferta-chip-pct">${op.lbl}</span>
-            <span class="oferta-chip-val">${valTxt}</span>
-          </button>
-        `;
-      }).join('');
-
       document.querySelectorAll('#oferta-entrega-row .oferta-entrega-btn').forEach(btn => {
         btn.classList.toggle('activo', btn.dataset.entrega === 'cita');
       });
 
-      // Prellenar con -10% como punto de partida interactivo (o precio base si es muy bajo)
-      const sugeridoInicial = opciones[2].val < base ? opciones[2].val : base;
       const inputEl = document.getElementById('oferta-monto-input');
-      inputEl.value = formatearNumeroInput(sugeridoInicial, esUSD);
+      inputEl.value = '';
 
       actualizarVistaOferta();
       document.getElementById('modal-oferta').classList.add('activo');
       actualizarBodyOverflow();
       setTimeout(() => {
         inputEl.focus();
-        inputEl.select();
       }, 60);
     }
 
