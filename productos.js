@@ -587,5 +587,19 @@ const PRODUCTOS = [
       "fotos/53-antena-hf-dipolo-plegado/01-antena-bobina-balun.jpg",
       "fotos/53-antena-hf-dipolo-plegado/02-antena-enrollada.jpg"
     ]
+  },
+  {
+    id: 54,
+    nombre: "Capacitor Variable al Vacío Comet CVMN-500BC/10-BEC (80–500 pF, 10/6 kV — 2 Disponibles / Par $800.000)",
+    precio: "$500.000",
+    marca: "Comet (Suiza)",
+    descripcion: "Capacitor variable al vacío en cuerpo cerámico de grado industrial y alta potencia RF marca Comet (fabricado en Suiza), modelo CVMN-500BC/10-BEC. Disponibles 2 unidades idénticas (Seriales 116968 y 289770), guardadas en cajas plásticas herméticas protectoras.\n\n• Precio por unidad: $500.000 COP — Oferta especial llevando el par (2 unidades): $800.000 COP.\n• Capacitancia variable: 80 pF a 500 pF mediante eje superior con acople rojo.\n• Voltaje nominal: 10 kV pico de prueba / 6 kV pico de trabajo (aislamiento al vacío libre de arcos y humedad).\n• Aplicaciones ideales: amplificadores lineales HF de alta potencia (1 kW – 3 kW+, sintonía Plate/Load), antenas Magnetic Loop QRO (100 W – 1 kW) y acopladores de antena de alta potencia.\n• Incluye caja hermética protectora individual (la unidad 289770 incluye además trenzas de cobre RF y perno terminal instalados).\n• Nota: se ofrecen sin probar en equipo de alto voltaje (se pueden inspeccionar y medir con cita previa en Chía).",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Comet+CVMN-500BC+vacuum+variable+capacitor",
+    imagenes: [
+      "fotos/54-comet-cvmn-500bc/01-pareja-etiquetas.jpg",
+      "fotos/54-comet-cvmn-500bc/02-pareja-cajas-hermeticas.jpg",
+      "fotos/54-comet-cvmn-500bc/03-unidad-289770-trenzas.jpg",
+      "fotos/54-comet-cvmn-500bc/04-unidad-116968-serial.jpg"
+    ]
   }
 ];
