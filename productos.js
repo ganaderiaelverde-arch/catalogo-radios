@@ -601,5 +601,17 @@ const PRODUCTOS = [
       "fotos/54-comet-cvmn-500bc/03-unidad-289770-trenzas.jpg",
       "fotos/54-comet-cvmn-500bc/04-unidad-116968-serial.jpg"
     ]
+  },
+  {
+    id: 55,
+    nombre: "Receptor SDR HF de Muestreo Directo Microtelecom Perseus (10 kHz – 30 MHz, con Caja y Cables — Italia)",
+    precio: "$1.200.000",
+    marca: "Microtelecom",
+    descripcion: "Legendario receptor SDR HF de muestreo directo de grado profesional fabricado en Italia por Microtelecom s.r.l., modelo Perseus (Serial SN 02602). Referente mundial entre diexistas (DX), escuchas de onda corta (SWL) y radioaficionados por su extraordinario rango dinámico, selectividad y capacidad de grabación completa de espectro I/Q. Incluye su caja original y cables.\n\n• Cobertura de frecuencia continua: 10 kHz a 30 MHz (VLF, LF, MF / onda media y todas las bandas HF; modo analizador de espectro hasta 40 MHz).\n• Arquitectura de muestreo directo real: conversor ADC de 14 bits a 80 MS/s con DDC en FPGA de altísimo rendimiento.\n• Front-end analógico de élite: banco preselector pasabanda de 10 filtros de bajas pérdidas, atenuador conmutable 0 / 10 / 20 / 30 dB e IP3 > +30 dBm (rango dinámico IMD3 > 100 dB).\n• Funciones avanzadas en PC: espectro y cascada (waterfall) en tiempo real hasta 1.6 MHz de ancho de banda, grabación/reproducción de espectro RF completo en disco y compatible con software Perseus, HDSDR y SDR#.\n• Conexiones traseras: entrada de antena coaxial BNC (50 ohmios), puerto USB 2.0 y alimentación +5V DC (1A).\n• Incluye caja original y cables (próximamente fotos adicionales de la caja y accesorios; se puede ver y probar con cita previa en Chía).",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Microtelecom+Perseus+SDR+HF+Receiver",
+    imagenes: [
+      "fotos/55-microtelecom-perseus-sdr/01-frente.jpg",
+      "fotos/55-microtelecom-perseus-sdr/02-trasera-serial.jpg"
+    ]
   }
 ];
