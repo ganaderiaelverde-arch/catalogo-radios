@@ -605,7 +605,7 @@ const PRODUCTOS = [
   {
     id: 55,
     nombre: "Receptor SDR HF de Muestreo Directo Microtelecom Perseus (10 kHz – 30 MHz, con Caja y Cables — Italia)",
-    precio: "$1.200.000",
+    precio: "$900.000",
     marca: "Microtelecom",
     descripcion: "Legendario receptor SDR HF de muestreo directo de grado profesional fabricado en Italia por Microtelecom s.r.l., modelo Perseus (Serial SN 02602). Referente mundial entre diexistas (DX), escuchas de onda corta (SWL) y radioaficionados por su extraordinario rango dinámico, selectividad y capacidad de grabación completa de espectro I/Q. Incluye su caja original y cables.\n\n• Cobertura de frecuencia continua: 10 kHz a 30 MHz (VLF, LF, MF / onda media y todas las bandas HF; modo analizador de espectro hasta 40 MHz).\n• Arquitectura de muestreo directo real: conversor ADC de 14 bits a 80 MS/s con DDC en FPGA de altísimo rendimiento.\n• Front-end analógico de élite: banco preselector pasabanda de 10 filtros de bajas pérdidas, atenuador conmutable 0 / 10 / 20 / 30 dB e IP3 > +30 dBm (rango dinámico IMD3 > 100 dB).\n• Funciones avanzadas en PC: espectro y cascada (waterfall) en tiempo real hasta 1.6 MHz de ancho de banda, grabación/reproducción de espectro RF completo en disco y compatible con software Perseus, HDSDR y SDR#.\n• Conexiones traseras: entrada de antena coaxial BNC (50 ohmios), puerto USB 2.0 y alimentación +5V DC (1A).\n• Incluye caja original y cables (próximamente fotos adicionales de la caja y accesorios; se puede ver y probar con cita previa en Chía).",
     linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Microtelecom+Perseus+SDR+HF+Receiver",
@@ -617,7 +617,7 @@ const PRODUCTOS = [
   {
     id: 56,
     nombre: "Kit Antena Portátil HF Super Antenna MP1 (UM2 + SP3 + Go Bag) + Aislador RF MFJ-915",
-    precio: "$950.000",
+    precio: "$500.000",
     marca: "Super Antenna / MFJ",
     descripcion: "Completo sistema de antena portátil vertical multibanda HF/6m marca Super Antenna (diseñada en California, EE. UU.), serie MP1 SuperSlider™ en sus empaques originales sellados con maletín táctico acolchado Go Bag, acompañado además de un aislador de línea RF MFJ-915 (Made in USA). Kit ideal para expediciones, POTA/SOTA, balcones, emergencias y radios portátiles como Xiegu X6100, SGC SG-2020, Elecraft o Icom IC-705.\n\n• Antena Super Antenna MP1 SuperSlider™: sintonía manual rápida por bobina deslizante calibrada (bandas HF de 40m a 10m + 6m / 7 a 54 MHz; ampliable a 60m/80m con bobinas opcionales), manejo de hasta 500 W SSB / 300 W CW-Digital y regla guía de frecuencias FG1 (SWR Ruler).\n• Montura Universal UM2 SuperMount™ (en empaque original): soporte giratorio portátil con abrazadera tipo C, perno en U y llave hexagonal para fijar en mesas, barandas, tubos o vehículos.\n• Estaca de Tierra SP3 SuperSpike™ (sellada): punta de montaje en aluminio grado aeronáutico para clavar en césped o tierra blanda.\n• Accesorios incluidos: tornillo de bloqueo TH1 ThumbScrew, adaptadores coaxiales, tornillería, manuales originales y maletín acolchado negro Super Antenna Go Bag.\n• Bonus incluido — Aislador de Línea RF MFJ-915 (Made in USA): balun de corriente 1:1 (1.8 – 30 MHz, hasta 1.500 W PEP, conectores SO-239) que elimina retornos de RF en el coaxial e interferencias RFI/TVI.",
     linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Super+Antenna+MP1+UM2+SP3",
