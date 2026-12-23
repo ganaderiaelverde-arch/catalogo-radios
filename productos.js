@@ -625,5 +625,19 @@ const PRODUCTOS = [
       "fotos/56-super-antenna-mp1-mfj915/01-kit-completo-go-bag.jpg",
       "fotos/56-super-antenna-mp1-mfj915/02-detalle-empaques-mfj915.jpg"
     ]
+  },
+  {
+    id: 57,
+    nombre: "Conmutador de Antenas y Transceptores MFJ-1700C (6×6 Puertos SO-239 / 2 kW — USA)",
+    precio: "$260.000",
+    descripcion: "Conmutador coaxial matricial de trabajo pesado marca MFJ Enterprises (EE. UU.), modelo MFJ-1700C. Permite conectar hasta 6 transceptores (A–F) y 6 antenas (1–6) en cualquier combinación con solo girar sus dos selectores rotativos, sin volver a desconectar cables coaxiales en la estación.\n\n• Matriz 6×6 con 14 conectores SO-239: 6 puertos para antenas (1–6), 6 puertos para transmisores/radios (A–F) y 2 puertos comunes (COM) para intercalar en serie un acoplador de antena, vatímetro o amplificador lineal compartido entre todos tus equipos.\n• Alta potencia: maneja hasta 2.000 W (2 kW PEP) en sistemas de 50 a 75 ohmios, cobertura HF de 1.8 a 30 MHz.\n• Protección automática: pone a tierra automáticamente todos los puertos de antenas y transceptores no seleccionados para proteger contra estática y descargas (bornera de tierra con tuerca mariposa incluida).\n• Construcción metálica robusta con pestañas de montaje para escritorio o pared, perillas originales y excelente estado estético en todos sus conectores.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=MFJ-1700C+Antenna+Transmitter+Switch",
+    imagenes: [
+      "fotos/57-mfj-1700c-switch/01-frente.jpg",
+      "fotos/57-mfj-1700c-switch/02-lateral-a-com-6-5.jpg",
+      "fotos/57-mfj-1700c-switch/03-lateral-1-com-gnd-f-e.jpg",
+      "fotos/57-mfj-1700c-switch/04-extremo-antenas-4-3-2.jpg",
+      "fotos/57-mfj-1700c-switch/05-extremo-radios-d-c-b.jpg"
+    ]
   }
 ];
