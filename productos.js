@@ -613,5 +613,17 @@ const PRODUCTOS = [
       "fotos/55-microtelecom-perseus-sdr/01-frente.jpg",
       "fotos/55-microtelecom-perseus-sdr/02-trasera-serial.jpg"
     ]
+  },
+  {
+    id: 56,
+    nombre: "Kit Antena Portátil HF Super Antenna MP1 (UM2 + SP3 + Go Bag) + Aislador RF MFJ-915",
+    precio: "$950.000",
+    marca: "Super Antenna / MFJ",
+    descripcion: "Completo sistema de antena portátil vertical multibanda HF/6m marca Super Antenna (diseñada en California, EE. UU.), serie MP1 SuperSlider™ en sus empaques originales sellados con maletín táctico acolchado Go Bag, acompañado además de un aislador de línea RF MFJ-915 (Made in USA). Kit ideal para expediciones, POTA/SOTA, balcones, emergencias y radios portátiles como Xiegu X6100, SGC SG-2020, Elecraft o Icom IC-705.\n\n• Antena Super Antenna MP1 SuperSlider™: sintonía manual rápida por bobina deslizante calibrada (bandas HF de 40m a 10m + 6m / 7 a 54 MHz; ampliable a 60m/80m con bobinas opcionales), manejo de hasta 500 W SSB / 300 W CW-Digital y regla guía de frecuencias FG1 (SWR Ruler).\n• Montura Universal UM2 SuperMount™ (en empaque original): soporte giratorio portátil con abrazadera tipo C, perno en U y llave hexagonal para fijar en mesas, barandas, tubos o vehículos.\n• Estaca de Tierra SP3 SuperSpike™ (sellada): punta de montaje en aluminio grado aeronáutico para clavar en césped o tierra blanda.\n• Accesorios incluidos: tornillo de bloqueo TH1 ThumbScrew, adaptadores coaxiales, tornillería, manuales originales y maletín acolchado negro Super Antenna Go Bag.\n• Bonus incluido — Aislador de Línea RF MFJ-915 (Made in USA): balun de corriente 1:1 (1.8 – 30 MHz, hasta 1.500 W PEP, conectores SO-239) que elimina retornos de RF en el coaxial e interferencias RFI/TVI.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Super+Antenna+MP1+UM2+SP3",
+    imagenes: [
+      "fotos/56-super-antenna-mp1-mfj915/01-kit-completo-go-bag.jpg",
+      "fotos/56-super-antenna-mp1-mfj915/02-detalle-empaques-mfj915.jpg"
+    ]
   }
 ];
