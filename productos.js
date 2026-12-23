@@ -639,5 +639,18 @@ const PRODUCTOS = [
       "fotos/57-mfj-1700c-switch/04-extremo-antenas-4-3-2.jpg",
       "fotos/57-mfj-1700c-switch/05-extremo-radios-d-c-b.jpg"
     ]
+  },
+  {
+    id: 58,
+    nombre: "Ponchadora de Compresión Coaxial Profesional Klein Tools VDV211-048 (F / BNC / RCA)",
+    precio: "$80.000",
+    marca: "Klein Tools",
+    descripcion: "Ponchadora (crimpadora) compacta profesional de compresión lineal para conectores coaxiales marca Klein Tools (EE. UU.), modelo VDV211-048. Herramienta de grado industrial indispensable para armar cables coaxiales limpios y seguros en radioafición, antenas, CCTV, video y comunicaciones.\n\n• Multiconector: poncha conectores de compresión tipo BNC, F y RCA sobre cables coaxiales RG59, RG6 y RG6 Quad-Shield.\n• Émbolo universal ajustable: tornillo moleteado de ajuste rápido para adaptar la profundidad exacta según el conector sin cambiar piezas.\n• Construcción duradera: cuerpo metálico cromado resistente a la corrosión, mango ergonómico amarillo de alta visibilidad y seguro metálico integrado para mantenerla cerrada en la caja de herramientas.\n• Excelente estado estético y mecánico.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=Klein+Tools+VDV211-048+Compression+Crimper",
+    imagenes: [
+      "fotos/58-klein-tools-vdv211-048/01-abierta-mecanismo.jpg",
+      "fotos/58-klein-tools-vdv211-048/02-cerrada-seguro.jpg",
+      "fotos/58-klein-tools-vdv211-048/03-mango-klein-tools.jpg"
+    ]
   }
 ];
