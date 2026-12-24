@@ -652,5 +652,19 @@ const PRODUCTOS = [
       "fotos/58-klein-tools-vdv211-048/02-cerrada-seguro.jpg",
       "fotos/58-klein-tools-vdv211-048/03-mango-klein-tools.jpg"
     ]
+  },
+  {
+    id: 59,
+    nombre: "Imán de Neodimio de Alta Potencia 90 mm (D90) con Argolla M10 Inox 304 (2 Disponibles / Par $200.000)",
+    precio: "$120.000",
+    marca: "Neodimio / Acero 304",
+    categoria: "Antenas, Baluns y Soportes",
+    descripcion: "Imán de neodimio industrial de gran tamaño (diámetro aprox. 90 mm / formato D90) en copa metálica niquelada de una cara con argolla roscada en acero inoxidable 304 medida M10. Disponibles 2 unidades idénticas en excelente estado.\n\n• Precio por unidad: $120.000 COP — Oferta especial llevando el par (2 unidades): $200.000 COP.\n• Gran fuerza de sujeción: tamaño D90 (~9 cm de diámetro, clase 300–400 kg de tracción teórica sobre acero grueso plano).\n• Herraje resistente a la intemperie: copa protectora de acero niquelado que concentra el campo magnético en la base y argolla desmontable M10 en acero inoxidable grado 304 (grabada M10 / 304).\n• Múltiples usos: ideal como base magnética de altísima sujeción para antenas móviles o mástiles portátiles sobre vehículos/techos metálicos, pesca magnética pesada, taller, rescate de herramientas o sujeción industrial.",
+    linkReferencia: "https://www.ebay.com/sch/i.html?_nkw=90mm+D90+neodymium+fishing+magnet+M10+304",
+    imagenes: [
+      "fotos/59-imanes-neodimio-90mm-m10/01-pareja-frente-base.jpg",
+      "fotos/59-imanes-neodimio-90mm-m10/02-detalle-argolla-m10.jpg",
+      "fotos/59-imanes-neodimio-90mm-m10/03-detalle-acero-304.jpg"
+    ]
   }
 ];
